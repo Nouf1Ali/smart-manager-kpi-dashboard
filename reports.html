@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>التقارير التفاعلية</title>
+  <meta name="description" content="تقارير أداء تفاعلية وذكية">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="bg-mesh"></div>
+  <div class="app-shell" id="app-shell">
+
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">📊</div>
+        <div class="logo-text">
+          <h1 data-company-name>شركة المستقبل</h1>
+          <span data-ar="التقارير التفاعلية" data-en="Interactive Reports">التقارير التفاعلية</span>
+        </div>
+      </div>
+      <div class="sidebar-user">
+        <div class="user-avatar" id="sidebar-avatar">?</div>
+        <div class="user-info">
+          <div class="user-name" id="sidebar-name">جاري التحميل</div>
+          <div class="user-role" id="sidebar-role"></div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section-title" data-ar="التقارير" data-en="Reports">التقارير</div>
+        <a id="nav-performance" class="nav-item active" onclick="showReport('performance')">
+          <span class="nav-icon">📈</span><span class="nav-label" data-ar="تقارير الأداء" data-en="Performance Reports">تقارير الأداء</span>
+        </a>
+        <a id="nav-productivity" class="nav-item" onclick="showReport('productivity')">
+          <span class="nav-icon">⚡</span><span class="nav-label" data-ar="الإنتاجية" data-en="Productivity">الإنتاجية</span>
+        </a>
+        <a id="nav-roi" class="nav-item" onclick="showReport('roi')">
+          <span class="nav-icon">💰</span><span class="nav-label" data-ar="العائد على الاستثمار" data-en="ROI Analysis">العائد على الاستثمار</span>
+        </a>
+        <a id="nav-trends" class="nav-item" onclick="showReport('trends')">
+          <span class="nav-icon">🎯</span><span class="nav-label" data-ar="تحليل الاتجاهات" data-en="Trend Analysis">تحليل الاتجاهات</span>
+        </a>
+        <div class="nav-section-title" data-ar="الرجوع" data-en="Back">الرجوع</div>
+        <a class="nav-item" id="back-dashboard" href="manager.html">
+          <span class="nav-icon">🔙</span><span class="nav-label" data-ar="لوحة التحكم" data-en="Dashboard">لوحة التحكم</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="nav-item" id="logout-btn" style="color:var(--danger-color)">
+          <span class="nav-icon">🚪</span><span class="nav-label" data-ar="تسجيل الخروج" data-en="Logout">تسجيل الخروج</span>
+        </button>
+      </div>
+    </aside>
+
+    <button class="sidebar-toggle" onclick="window.DASHBOARD.toggleSidebar()">◀</button>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-title" id="section-title" data-ar="تقارير الأداء" data-en="Performance Reports">تقارير الأداء</div>
+        <div class="topbar-actions">
+          <select id="report-period" class="select" style="width:140px;padding:0.4rem 0.75rem" onchange="refreshReport()">
+            <option value="week" data-ar="هذا الأسبوع" data-en="This Week">هذا الأسبوع</option>
+            <option value="month" selected data-ar="هذا الشهر" data-en="This Month">هذا الشهر</option>
+            <option value="quarter" data-ar="هذا الربع" data-en="This Quarter">هذا الربع</option>
+            <option value="year" data-ar="هذه السنة" data-en="This Year">هذه السنة</option>
+          </select>
+          <button class="btn btn-outline btn-sm" onclick="exportReport()">📥 <span data-ar="تصدير" data-en="Export">تصدير</span></button>
+          <button id="lang-toggle" class="btn btn-outline btn-sm lang-toggle">EN</button>
+        </div>
+      </header>
+
+      <div class="page-content">
+
+        <!-- PERFORMANCE -->
+        <div id="report-performance">
+          <div class="page-header">
+            <h2 data-ar="تقارير الأداء الشاملة" data-en="Comprehensive Performance Reports">تقارير الأداء الشاملة</h2>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon" style="background:rgba(63,185,80,0.15)">✅</div>
+              <div class="stat-value" style="color:var(--success-color)">78%</div>
+              <div class="stat-label" data-ar="معدل الإنجاز" data-en="Completion Rate">معدل الإنجاز</div>
+              <div class="stat-change positive">↑ 5%</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background:rgba(46,134,171,0.15)">⏱</div>
+              <div class="stat-value">92%</div>
+              <div class="stat-label" data-ar="الإنجاز في الوقت" data-en="On-time Delivery">الإنجاز في الوقت</div>
+              <div class="stat-change positive">↑ 3%</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background:rgba(227,179,65,0.15)">⭐</div>
+              <div class="stat-value">4.2</div>
+              <div class="stat-label" data-ar="رضا العملاء" data-en="Client Satisfaction">رضا العملاء</div>
+              <div class="stat-change positive">↑ 0.3</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background:rgba(248,81,73,0.15)">🐛</div>
+              <div class="stat-value" style="color:var(--success-color)">12</div>
+              <div class="stat-label" data-ar="أخطاء مكتشفة" data-en="Bugs Detected">أخطاء مكتشفة</div>
+              <div class="stat-change negative">↓ 8 <span data-ar="أقل" data-en="less">أقل</span></div>
+            </div>
+          </div>
+
+          <div class="content-grid content-grid-2">
+            <div class="glass-card" style="padding:1.5rem">
+              <div class="card-title" style="margin-bottom:1rem">📈 <span data-ar="أداء الفريق بمرور الوقت" data-en="Team Performance Over Time">أداء الفريق بمرور الوقت</span></div>
+              <div class="chart-container chart-container-lg">
+                <canvas id="perf-timeline"></canvas>
+              </div>
+            </div>
+            <div class="glass-card" style="padding:1.5rem">
+              <div class="card-title" style="margin-bottom:1rem">🏢 <span data-ar="أداء الأقسام" data-en="Department Performance">أداء الأقسام</span></div>
+              <div class="chart-container chart-container-lg">
+                <canvas id="depts-perf"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card" style="padding:1.5rem;margin-top:1.25rem">
+            <div class="card-title" style="margin-bottom:1.25rem">📊 <span data-ar="مؤشرات KPI التفصيلية" data-en="Detailed KPI Breakdown">مؤشرات KPI التفصيلية</span></div>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-ar="المؤشر" data-en="Indicator">المؤشر</th>
+                    <th data-ar="الهدف" data-en="Target">الهدف</th>
+                    <th data-ar="الفعلي" data-en="Actual">الفعلي</th>
+                    <th data-ar="الأداء" data-en="Performance">الأداء</th>
+                    <th data-ar="الاتجاه" data-en="Trend">الاتجاه</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td data-ar="معدل الإنجاز" data-en="Completion Rate">معدل الإنجاز</td><td>80%</td><td style="color:var(--success-color)">78%</td><td><div class="progress-bar" style="width:100px;display:inline-block"><div class="progress-fill" style="width:78%"></div></div></td><td>↑ 5%</td></tr>
+                  <tr><td data-ar="التسليم في الوقت" data-en="On-time Delivery">التسليم في الوقت</td><td>90%</td><td style="color:var(--success-color)">92%</td><td><div class="progress-bar" style="width:100px;display:inline-block"><div class="progress-fill" style="width:92%"></div></div></td><td>↑ 3%</td></tr>
+                  <tr><td data-ar="رضا الفريق" data-en="Team Satisfaction">رضا الفريق</td><td>85%</td><td style="color:var(--warning-color)">72%</td><td><div class="progress-bar" style="width:100px;display:inline-block"><div class="progress-fill warning" style="width:72%"></div></div></td><td>↓ 2%</td></tr>
+                  <tr><td data-ar="استغلال الموارد" data-en="Resource Utilization">استغلال الموارد</td><td>75%</td><td style="color:var(--danger-color)">95%</td><td><div class="progress-bar" style="width:100px;display:inline-block"><div class="progress-fill danger" style="width:95%"></div></div></td><td>↑ 8%</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCTIVITY -->
+        <div id="report-productivity" style="display:none">
+          <div class="page-header">
+            <h2 data-ar="تقرير الإنتاجية والكفاءة" data-en="Productivity & Efficiency Report">تقرير الإنتاجية والكفاءة</h2>
+          </div>
+          <div class="content-grid content-grid-2">
+            <div class="glass-card" style="padding:1.5rem">
+              <div class="card-title" style="margin-bottom:1rem">⚡ <span data-ar="إنتاجية الأسبوع" data-en="Weekly Productivity">إنتاجية الأسبوع</span></div>
+              <div class="chart-container chart-container-lg">
+                <canvas id="productivity-week"></canvas>
+              </div>
+            </div>
+            <div class="glass-card" style="padding:1.5rem">
+              <div class="card-title" style="margin-bottom:1rem">👥 <span data-ar="مقارنة الفريق" data-en="Team Comparison">مقارنة الفريق</span></div>
+              <div class="chart-container chart-container-lg">
+                <canvas id="team-comparison"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROI -->
+        <div id="report-roi" style="display:none">
+          <div class="page-header">
+            <h2 data-ar="تقرير العائد على الاستثمار (ROI)" data-en="Return on Investment (ROI) Report">تقرير العائد على الاستثمار (ROI)</h2>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card" style="text-align:center">
+              <div style="font-size:3rem;font-weight:900;color:var(--success-color)">2.3x</div>
+              <div class="stat-label" data-ar="العائد الإجمالي" data-en="Total ROI">العائد الإجمالي</div>
+              <div class="stat-change positive">↑ <span data-ar="ممتاز" data-en="Excellent">ممتاز</span></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" style="font-size:1.5rem">380K</div>
+              <div class="stat-label" data-ar="إجمالي الإنفاق (ر.س)" data-en="Total Spent (SAR)">إجمالي الإنفاق (ر.س)</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" style="font-size:1.5rem;color:var(--success-color)">874K</div>
+              <div class="stat-label" data-ar="القيمة المحققة (ر.س)" data-en="Value Generated (SAR)">القيمة المحققة (ر.س)</div>
+            </div>
+          </div>
+          <div class="content-grid content-grid-2" style="margin-top:1.25rem">
+            <div class="glass-card" style="padding:1.5rem">
+              <div class="card-title" style="margin-bottom:1rem">💰 <span data-ar="التكلفة مقابل العائد" data-en="Cost vs Return">التكلفة مقابل العائد</span></div>
+              <div class="chart-container chart-container-lg">
+                <canvas id="roi-chart"></canvas>
+              </div>
+            </div>
+            <div class="glass-card" style="padding:1.5rem">
+              <div class="card-title" style="margin-bottom:1rem">📊 <span data-ar="ROI بالقسم" data-en="ROI by Department">ROI بالقسم</span></div>
+              <div class="chart-container chart-container-lg">
+                <canvas id="dept-roi"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TRENDS -->
+        <div id="report-trends" style="display:none">
+          <div class="page-header">
+            <h2 data-ar="تحليل الاتجاهات والتنبؤات" data-en="Trend Analysis & Forecasts">تحليل الاتجاهات والتنبؤات</h2>
+          </div>
+          <div class="glass-card" style="padding:1.5rem;margin-bottom:1.25rem">
+            <div class="card-title" style="margin-bottom:1rem">📈 <span data-ar="اتجاه الأداء - 12 شهراً" data-en="Performance Trend - 12 months">اتجاه الأداء - 12 شهراً</span></div>
+            <div class="chart-container chart-container-lg">
+              <canvas id="trend-12m"></canvas>
+            </div>
+          </div>
+          <div class="content-grid content-grid-2">
+            <div class="glass-card" style="padding:1.5rem">
+              <div class="card-title" style="margin-bottom:1rem">🔮 <span data-ar="التنبؤات المستقبلية (AI)" data-en="Future Predictions (AI)">التنبؤات المستقبلية (AI)</span></div>
+              <div id="trend-ai-predictions">
+                <button class="btn btn-primary" style="width:100%" onclick="window.AI.runAIAnalysis({period:'trend_analysis',current_completion:'78%',trend:'positive'}, document.getElementById('trend-ai-results'), this)">
+                  🤖 <span data-ar="توليد تنبؤات AI" data-en="Generate AI Predictions">توليد تنبؤات AI</span>
+                </button>
+                <div id="trend-ai-results" style="margin-top:1rem"></div>
+              </div>
+            </div>
+            <div class="glass-card" style="padding:1.5rem">
+              <div class="card-title" style="margin-bottom:1rem">🎯 <span data-ar="معدل تحقيق الأهداف" data-en="Goal Achievement Rate">معدل تحقيق الأهداف</span></div>
+              <div class="chart-container">
+                <canvas id="goals-chart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/ai-assistant.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/demo-data.js"></script>
+  <script>
+    let currentReport = 'performance';
+
+    function showReport(name) {
+      ['performance', 'productivity', 'roi', 'trends'].forEach(r => {
+        document.getElementById('report-' + r).style.display = r === name ? '' : 'none';
+      });
+      ['performance', 'productivity', 'roi', 'trends'].forEach(r => {
+        const el = document.getElementById('nav-' + r);
+        if (el) el.classList.toggle('active', r === name);
+      });
+      const titles = {
+        performance: { ar: 'تقارير الأداء', en: 'Performance Reports' },
+        productivity: { ar: 'الإنتاجية', en: 'Productivity' },
+        roi: { ar: 'العائد على الاستثمار', en: 'ROI Analysis' },
+        trends: { ar: 'تحليل الاتجاهات', en: 'Trend Analysis' }
+      };
+      const lang = window.currentLang || 'ar';
+      const tel = document.getElementById('section-title');
+      if (tel && titles[name]) tel.textContent = titles[name][lang];
+      currentReport = name;
+      buildCharts(name);
+    }
+
+    function refreshReport() { buildCharts(currentReport); }
+
+    function exportReport() {
+      const lang = window.currentLang || 'ar';
+      window.DASHBOARD.showToast(lang === 'ar' ? 'جاري تصدير التقرير...' : 'Exporting report...', 'info');
+    }
+
+    function buildCharts(name) {
+      const lang = window.currentLang || 'ar', D = window.DEMO;
+      const months6 = lang === 'ar' ? D.kpi_history.months_ar : D.kpi_history.months_en;
+      const days = lang === 'ar' ? D.weekly_hours.days_ar : D.weekly_hours.days_en;
+      const deptNames = D.departments.map(d => lang === 'ar' ? d.name : d.name_en);
+      const deptScores = D.departments.map(d => d.score);
+      const deptColors = ['rgba(63,185,80,0.75)','rgba(46,134,171,0.75)','rgba(46,134,171,0.6)','rgba(248,81,73,0.7)','rgba(63,185,80,0.6)','rgba(111,66,193,0.6)'];
+
+      if (name === 'performance') {
+        window.CHARTS.createLineChart('perf-timeline', months6, [
+          { label: lang === 'ar' ? 'إنجاز المهام' : 'Task Completion', borderColor: '#2E86AB', data: D.kpi_history.completion },
+          { label: lang === 'ar' ? 'التسليم في الوقت' : 'On-time Delivery', borderColor: '#28A745', data: D.kpi_history.on_time }
+        ]);
+        window.CHARTS.createBarChart('depts-perf', deptNames, [{
+          label: lang === 'ar' ? 'الأداء %' : 'Performance %',
+          data: deptScores,
+          backgroundColor: deptColors
+        }]);
+      }
+
+      if (name === 'productivity') {
+        window.CHARTS.createLineChart('productivity-week', days, [
+          { label: lang === 'ar' ? 'ساعات الإنتاج' : 'Productive Hours', borderColor: '#2E86AB', data: D.weekly_hours.hours },
+          { label: lang === 'ar' ? 'مهام منجزة' : 'Tasks Completed', borderColor: '#28A745', data: D.weekly_hours.tasks }
+        ]);
+        window.CHARTS.createRadarChart('team-comparison',
+          lang === 'ar'
+            ? ['الإنجاز', 'الوقت', 'الجودة', 'التعاون', 'الإبداع']
+            : ['Completion', 'Timeliness', 'Quality', 'Teamwork', 'Innovation'],
+          [
+            { label: lang === 'ar' ? 'الفريق الحالي' : 'Current Team', borderColor: '#2E86AB', data: [D.performance.completion_rate, D.performance.on_time_rate, 80, 85, 60] },
+            { label: lang === 'ar' ? 'المستهدف' : 'Target', borderColor: '#28A745', data: [85, 90, 85, 88, 80] }
+          ]
+        );
+      }
+
+      if (name === 'roi') {
+        window.CHARTS.createBarChart('roi-chart', months6, [
+          {
+            label: lang === 'ar' ? 'الإنفاق' : 'Spending',
+            data: D.financials.monthly_spending,
+            backgroundColor: 'rgba(248,81,73,0.6)'
+          },
+          {
+            label: lang === 'ar' ? 'القيمة المحققة' : 'Value Generated',
+            data: D.financials.monthly_value,
+            backgroundColor: 'rgba(63,185,80,0.6)'
+          }
+        ]);
+        window.CHARTS.createDoughnutChart('dept-roi', deptNames,
+          D.departments.map(d => +(d.score/30).toFixed(1)),
+          ['#3fb950', '#2E86AB', '#e3b341', '#f85149', '#28A745', '#6f42c1']
+        );
+      }
+
+      if (name === 'trends') {
+        const months12 = lang === 'ar' ? D.kpi_history.months12_ar : D.kpi_history.months12_en;
+        window.CHARTS.createLineChart('trend-12m', months12, [
+          { label: lang === 'ar' ? 'الأداء الفعلي' : 'Actual Performance', borderColor: '#2E86AB', data: D.kpi_history.completion12 },
+          { label: lang === 'ar' ? 'التنبؤ AI (Q2)' : 'AI Forecast (Q2)', borderColor: '#28A745', borderDash: [8, 4], data: D.kpi_history.forecast }
+        ]);
+        window.CHARTS.createDoughnutChart('goals-chart',
+          [lang === 'ar' ? 'محققة' : 'Achieved', lang === 'ar' ? 'جارية' : 'In Progress', lang === 'ar' ? 'متأخرة' : 'Delayed'],
+          [D.performance.goals_achieved, D.performance.goals_in_progress, D.performance.goals_delayed],
+          ['#3fb950', '#e3b341', '#f85149']
+        );
+      }
+    }
+
+    async function init() {
+      const profile = await window.AUTH.getCurrentProfile();
+      if (!profile) { window.location.href = 'index.html'; return; }
+      await window.DASHBOARD.initializeApp();
+      window.DASHBOARD.renderSidebarUser(profile);
+      window.DASHBOARD.initSidebar();
+
+      // Route back link
+      const backEl = document.getElementById('back-dashboard');
+      if (backEl) backEl.href = window.AUTH.getRouteForProfile(profile);
+
+      setTimeout(() => buildCharts('performance'), 100);
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>

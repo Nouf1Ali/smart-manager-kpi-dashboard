@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة المدير الذكية</title>
+  <meta name="description" content="لوحة إدارة القسم مع مساعد الذكاء الاصطناعي">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="bg-mesh"></div>
+
+  <div class="app-shell" id="app-shell">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">🧠</div>
+        <div class="logo-text">
+          <h1 data-company-name>شركة المستقبل</h1>
+          <span data-ar="لوحة المدير" data-en="Manager Dashboard">لوحة المدير</span>
+        </div>
+      </div>
+
+      <div class="sidebar-user">
+        <div class="user-avatar" id="sidebar-avatar">م</div>
+        <div class="user-info">
+          <div class="user-name" id="sidebar-name">جاري التحميل...</div>
+          <div class="user-role" id="sidebar-role" data-ar="مدير قسم" data-en="Department Manager">مدير قسم</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title" data-ar="القسم والفريق" data-en="Dept & Team">القسم والفريق</div>
+        <a id="nav-overview" class="nav-item active" onclick="showSection('overview')">
+          <span class="nav-icon">📊</span><span class="nav-label" data-ar="نظرة عامة" data-en="Overview">نظرة عامة</span>
+        </a>
+        <a id="nav-team" class="nav-item" onclick="showSection('team')">
+          <span class="nav-icon">👥</span><span class="nav-label" data-ar="الفريق" data-en="Team">الفريق</span>
+        </a>
+        <a id="nav-projects" class="nav-item" onclick="showSection('projects')">
+          <span class="nav-icon">📁</span><span class="nav-label" data-ar="المشاريع" data-en="Projects">المشاريع</span>
+        </a>
+        <a id="nav-tasks" class="nav-item" onclick="showSection('tasks')">
+          <span class="nav-icon">✅</span><span class="nav-label" data-ar="المهام" data-en="Tasks">المهام</span>
+        </a>
+        <div class="nav-section-title" data-ar="الذكاء الاصطناعي" data-en="AI Tools">الذكاء الاصطناعي</div>
+        <a id="nav-ai" class="nav-item" onclick="showSection('ai')">
+          <span class="nav-icon">🤖</span>
+          <span class="nav-label" data-ar="المساعد الذكي" data-en="AI Assistant">المساعد الذكي</span>
+          <span class="nav-badge" id="ai-alerts-badge">3</span>
+        </a>
+        <div class="nav-section-title" data-ar="التقارير" data-en="Reports">التقارير</div>
+        <a class="nav-item" href="reports.html">
+          <span class="nav-icon">📈</span><span class="nav-label" data-ar="تقارير تفصيلية" data-en="Detailed Reports">تقارير تفصيلية</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="nav-item" id="logout-btn" style="color:var(--danger-color)">
+          <span class="nav-icon">🚪</span><span class="nav-label" data-ar="تسجيل الخروج" data-en="Logout">تسجيل الخروج</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Sidebar toggle -->
+    <button class="sidebar-toggle" onclick="window.DASHBOARD.toggleSidebar()">◀</button>
+
+    <!-- Main -->
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <div class="topbar-title" id="section-title" data-ar="نظرة عامة على القسم" data-en="Department Overview">نظرة عامة على القسم</div>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" onclick="refreshDashboard()" title="تحديث">🔄</button>
+          <button id="lang-toggle" class="btn btn-outline btn-sm lang-toggle">EN</button>
+          <button class="btn btn-primary btn-sm" onclick="window.AI.runAIAnalysis(getDashboardData(), document.getElementById('ai-results'), document.getElementById('ai-btn'))">🤖 <span data-ar="تحليل ذكي" data-en="AI Analysis">تحليل ذكي</span></button>
+        </div>
+      </header>
+
+      <div class="page-content">
+
+        <!-- OVERVIEW SECTION -->
+        <div id="section-overview">
+          <div class="page-header">
+            <h2 data-ar="لوحة إدارة القسم" data-en="Department Management Dashboard">لوحة إدارة القسم</h2>
+            <p data-ar="تابع أداء فريقك ومشاريعك بذكاء" data-en="Monitor your team and projects performance intelligently">تابع أداء فريقك ومشاريعك بذكاء</p>
+          </div>
+
+          <!-- Stats -->
+          <div class="stats-grid" id="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon" style="background:rgba(46,134,171,0.15)">👥</div>
+              <div class="stat-value" id="stat-members">12</div>
+              <div class="stat-label" data-ar="أعضاء الفريق" data-en="Team Members">أعضاء الفريق</div>
+              <div class="stat-change positive">↑ 2 <span data-ar="هذا الشهر" data-en="this month">هذا الشهر</span></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background:rgba(63,185,80,0.15)">📁</div>
+              <div class="stat-value" id="stat-projects">8</div>
+              <div class="stat-label" data-ar="مشاريع نشطة" data-en="Active Projects">مشاريع نشطة</div>
+              <div class="stat-change positive">↑ 1 <span data-ar="جديد" data-en="new">جديد</span></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background:rgba(227,179,65,0.15)">✅</div>
+              <div class="stat-value" id="stat-completion">78%</div>
+              <div class="stat-label" data-ar="معدل الإنجاز" data-en="Completion Rate">معدل الإنجاز</div>
+              <div class="stat-change positive">↑ 5%</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background:rgba(248,81,73,0.15)">⚠️</div>
+              <div class="stat-value" id="stat-risks" style="color:var(--warning-color)">3</div>
+              <div class="stat-label" data-ar="مخاطر متوقعة" data-en="Predicted Risks">مخاطر متوقعة</div>
+              <div class="stat-change negative">⚡ <span data-ar="تتطلب انتباهاً" data-en="needs attention">تتطلب انتباهاً</span></div>
+            </div>
+          </div>
+
+          <!-- Charts Row -->
+          <div class="content-grid content-grid-6040">
+            <div class="glass-card" style="padding:1.5rem">
+              <div class="card-header">
+                <div class="card-title">📈 <span data-ar="تقدم المشاريع" data-en="Projects Progress">تقدم المشاريع</span></div>
+              </div>
+              <div class="chart-container">
+                <canvas id="projects-chart"></canvas>
+              </div>
+            </div>
+            <div class="glass-card" style="padding:1.5rem">
+              <div class="card-header">
+                <div class="card-title">👥 <span data-ar="توزيع أعباء الفريق" data-en="Team Workload">توزيع أعباء الفريق</span></div>
+              </div>
+              <div class="chart-container">
+                <canvas id="workload-chart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Department performance bars -->
+          <div class="glass-card" style="padding:1.5rem;margin-top:1.25rem">
+            <div class="card-header">
+              <div class="card-title">📊 <span data-ar="أداء الفريق الفردي" data-en="Individual Performance">أداء الفريق الفردي</span></div>
+              <button class="btn btn-outline btn-sm" onclick="showSection('team')"><span data-ar="عرض الكل" data-en="View All">عرض الكل</span> →</button>
+            </div>
+            <div id="team-perf-bars"></div>
+          </div>
+
+          <!-- AI Quick Panel -->
+          <div class="ai-panel" style="margin-top:1.25rem" id="quick-ai-panel">
+            <div class="ai-panel-header">
+              <span class="ai-icon">🤖</span>
+              <div>
+                <div style="font-weight:700;font-size:0.95rem" data-ar="المساعد الذكي - التنبيهات الفورية" data-en="AI Assistant - Live Alerts">المساعد الذكي - التنبيهات الفورية</div>
+                <div style="font-size:0.78rem;color:var(--text-secondary)" data-ar="تحليل مدعوم بـ Gemini AI" data-en="Powered by Gemini AI">تحليل مدعوم بـ Gemini AI</div>
+              </div>
+              <button id="ai-btn" class="btn btn-primary btn-sm" style="margin-right:auto;margin-left:auto" onclick="window.AI.runAIAnalysis(getDashboardData(), document.getElementById('ai-results'), document.getElementById('ai-btn'))">
+                🤖 <span data-ar="تحليل الآن" data-en="Analyze Now">تحليل الآن</span>
+              </button>
+            </div>
+            <div class="ai-panel-body">
+              <div id="ai-results">
+                <div style="text-align:center;padding:2rem;color:var(--text-secondary)">
+                  <div style="font-size:2.5rem;margin-bottom:0.75rem">🤖</div>
+                  <p data-ar="اضغط 'تحليل الآن' للحصول على تنبؤات الذكاء الاصطناعي" data-en="Click 'Analyze Now' to get AI predictions">اضغط 'تحليل الآن' للحصول على تنبؤات الذكاء الاصطناعي</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="section-team" style="display:none">
+          <div class="page-header">
+            <h2 data-ar="إدارة الفريق" data-en="Team Management">إدارة الفريق</h2>
+          </div>
+          <div id="team-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;margin-bottom:1.5rem"></div>
+          
+          <div class="glass-card" style="padding:1.5rem">
+            <div class="card-title" style="margin-bottom:1rem">📊 <span data-ar="توزيع مهارات الفريق" data-en="Team Skills Distribution">توزيع مهارات الفريق</span></div>
+            <div class="chart-container" style="height:300px">
+              <canvas id="team-skills-chart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div id="section-projects" style="display:none">
+          <div class="page-header">
+            <h2 data-ar="المشاريع النشطة" data-en="Active Projects">المشاريع النشطة</h2>
+          </div>
+          <div class="content-grid content-grid-6040">
+            <div class="glass-card" style="padding:1.5rem">
+              <div class="table-wrapper">
+                <table>
+                  <thead>
+                    <tr>
+                      <th data-ar="المشروع" data-en="Project">المشروع</th>
+                      <th data-ar="التقدم" data-en="Progress">التقدم</th>
+                      <th data-ar="الموعد النهائي" data-en="Deadline">الموعد النهائي</th>
+                      <th data-ar="الميزانية" data-en="Budget">الميزانية</th>
+                      <th data-ar="الحالة" data-en="Status">الحالة</th>
+                      <th data-ar="الإجراء" data-en="Action">الإجراء</th>
+                    </tr>
+                  </thead>
+                  <tbody id="projects-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="glass-card" style="padding:1.5rem">
+              <div class="card-title" style="margin-bottom:1rem">💰 <span data-ar="ميزانية المشاريع" data-en="Projects Budget Distribution">ميزانية المشاريع</span></div>
+              <div class="chart-container">
+                <canvas id="projects-budget-chart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TASKS SECTION -->
+        <div id="section-tasks" style="display:none">
+          <div class="page-header">
+            <h2 data-ar="توزيع المهام" data-en="Task Distribution">توزيع المهام</h2>
+            <p data-ar="أدر وزّع مهام القسم بين أعضاء الفريق" data-en="Manage and distribute department tasks">أدر وزّع مهام القسم بين أعضاء الفريق</p>
+          </div>
+          <div class="content-grid content-grid-6040">
+            <div class="glass-card" style="padding:1.5rem">
+              <div class="card-header">
+                <div class="card-title" data-ar="قائمة المهام" data-en="Task List">قائمة المهام</div>
+                <button class="btn btn-primary btn-sm" onclick="openAddTaskModal()">+ <span data-ar="إضافة مهمة" data-en="Add Task">إضافة مهمة</span></button>
+              </div>
+              <div id="tasks-list"></div>
+            </div>
+            <div>
+              <div class="glass-card" style="padding:1.5rem;margin-bottom:1.25rem">
+                <div class="card-header">
+                  <div class="card-title" data-ar="حالة المهام" data-en="Tasks Status">حالة المهام</div>
+                </div>
+                <div class="chart-container">
+                  <canvas id="tasks-doughnut"></canvas>
+                </div>
+              </div>
+              <div class="glass-card" style="padding:1.5rem">
+                <div class="card-header">
+                  <div class="card-title" data-ar="المهام حسب الأولوية" data-en="Tasks by Priority">المهام حسب الأولوية</div>
+                </div>
+                <div class="chart-container">
+                  <canvas id="tasks-priority-chart"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI SECTION -->
+        <div id="section-ai" style="display:none">
+          <div class="page-header">
+            <h2 data-ar="المساعد الذكي التنبئي" data-en="Predictive AI Assistant">المساعد الذكي التنبئي</h2>
+            <p data-ar="تحليل ذكي مدعوم بـ Gemini AI - يتنبأ بالمشكلات قبل وقوعها" data-en="Powered by Gemini AI - predicts issues before they happen">تحليل ذكي مدعوم بـ Gemini AI - يتنبأ بالمشكلات قبل وقوعها</p>
+          </div>
+
+          <div class="content-grid content-grid-6040">
+            <div>
+              <div class="ai-panel" style="margin-bottom:1.25rem">
+                <div class="ai-panel-header">
+                  <span class="ai-icon">🤖</span>
+                  <div style="flex:1">
+                    <div style="font-weight:700" data-ar="تنبؤات الذكاء الاصطناعي" data-en="AI Predictions">تنبؤات الذكاء الاصطناعي</div>
+                    <div style="font-size:0.78rem;color:var(--text-secondary)" data-ar="Gemini 1.5 Flash" data-en="Gemini 1.5 Flash">Gemini 1.5 Flash</div>
+                  </div>
+                  <button id="ai-btn" class="btn btn-primary btn-sm" onclick="window.AI.runAIAnalysis(getDashboardData(), document.getElementById('ai-results-full'), document.getElementById('ai-btn'))">
+                    🤖 <span data-ar="تشغيل التحليل" data-en="Run Analysis">تشغيل التحليل</span>
+                  </button>
+                </div>
+                <div class="ai-panel-body">
+                  <div id="ai-results-full">
+                    <div class="ai-thinking">
+                      <div class="thinking-dots"><span></span><span></span><span></span></div>
+                      <span data-ar="جاهز للتحليل..." data-en="Ready for analysis...">جاهز للتحليل...</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="glass-card" style="padding:1.5rem">
+                <div class="card-title" style="margin-bottom:1rem">🕸️ <span data-ar="الاختناقات المحتملة (تنبؤ)" data-en="Predicted Bottlenecks">الاختناقات المحتملة (تنبؤ)</span></div>
+                <div class="chart-container" style="height:250px">
+                  <canvas id="ai-bottlenecks-chart"></canvas>
+                </div>
+              </div>
+            </div>
+            <div class="glass-card" style="padding:1.5rem">
+              <div class="card-title" style="margin-bottom:1rem">📊 <span data-ar="أكثر المشاكل تنبؤاً (AI)" data-en="Top Predicted Issues (AI)">أكثر المشاكل تنبؤاً (AI)</span></div>
+              <div class="chart-container">
+                <canvas id="ai-issues-chart"></canvas>
+              </div>
+              <div class="card-title" style="margin-top:2rem;margin-bottom:1rem;font-size:0.9rem">🗄️ <span data-ar="بيانات للتحليل" data-en="Data for Analysis">بيانات للتحليل</span></div>
+              <div id="ai-raw-data" style="font-size:0.8rem;color:var(--text-secondary);line-height:1.8;max-height:150px;overflow-y:auto"></div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end page-content -->
+    </main>
+  </div>
+
+  <!-- Add Task Modal -->
+  <div class="modal-overlay" id="add-task-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 data-ar="إضافة مهمة جديدة" data-en="Add New Task">إضافة مهمة جديدة</h3>
+        <button class="icon-btn" onclick="window.DASHBOARD.closeModal('add-task-modal')">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label data-ar="عنوان المهمة" data-en="Task Title">عنوان المهمة</label>
+          <input type="text" id="new-task-title" class="input" placeholder="أدخل العنوان...">
+        </div>
+        <div class="form-group" style="display:flex;gap:1rem">
+          <div style="flex:1">
+            <label data-ar="المشروع" data-en="Project">المشروع</label>
+            <select id="new-task-project" class="select">
+              <option value="تطوير المنصة">تطوير المنصة</option>
+              <option value="التسويق">التسويق</option>
+              <option value="الموارد البشرية">الموارد البشرية</option>
+            </select>
+          </div>
+          <div style="flex:1">
+            <label data-ar="الأولوية" data-en="Priority">الأولوية</label>
+            <select id="new-task-priority" class="select">
+              <option value="high" data-ar="عالية" data-en="High">عالية</option>
+              <option value="medium" data-ar="متوسطة" data-en="Medium">متوسطة</option>
+              <option value="low" data-ar="منخفضة" data-en="Low">منخفضة</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer" style="display:flex;justify-content:flex-end;gap:0.5rem">
+        <button class="btn btn-outline" onclick="window.DASHBOARD.closeModal('add-task-modal')" data-ar="إلغاء" data-en="Cancel">إلغاء</button>
+        <button class="btn btn-primary" onclick="submitNewTask()" data-ar="إضافة" data-en="Add">إضافة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Supabase SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/ai-assistant.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/demo-data.js"></script>
+
+  <script>
+    // Use centralized DEMO data
+    const TEAM_DATA  = window.DEMO.team;
+    const PROJ_DATA  = window.DEMO.projects;
+    const TASKS_DATA = window.DEMO.tasks;
+
+    function getDashboardData() {
+      const D = window.DEMO;
+      return {
+        company: D.company.name,
+        overallCompletion: D.performance.completion_rate + '%',
+        atRiskCount: D.projects.filter(p => p.risk === 'high').length,
+        overloadedMembers: D.team.filter(m => m.workload > 100).length,
+        team: D.team.map(m => ({ name: m.name, workload: m.workload + '%', tasks: m.tasks, completed: m.done, score: m.score })),
+        projects: D.projects.map(p => ({ name: p.name, progress: p.progress + '%', deadline: p.deadline, risk: p.risk, budget_usage: Math.round(p.spent/p.budget*100)+'%' })),
+        alerts: D.alerts.map(a => ({ severity: a.severity, title: a.title_ar }))
+      };
+    }
+
+    function showSection(name) {
+      ['overview','team','projects','tasks','ai'].forEach(s => {
+        document.getElementById('section-'+s).style.display = s===name?'':'none';
+        const n = document.getElementById('nav-'+s);
+        if(n) n.classList.toggle('active', s===name);
+      });
+      const titles = { overview:{ar:'نظرة عامة على القسم',en:'Department Overview'}, team:{ar:'إدارة الفريق',en:'Team Management'}, projects:{ar:'المشاريع النشطة',en:'Active Projects'}, tasks:{ar:'توزيع المهام',en:'Task Distribution'}, ai:{ar:'المساعد الذكي',en:'AI Assistant'} };
+      const lang = window.currentLang||'ar';
+      const tel=document.getElementById('section-title');
+      if(tel&&titles[name]) tel.textContent=titles[name][lang];
+      setTimeout(initManagerExtraCharts, 50);
+    }
+
+    function renderTeamPerfBars() {
+      const c=document.getElementById('team-perf-bars'); if(!c) return;
+      const lang=window.currentLang||'ar';
+      c.innerHTML=TEAM_DATA.map(m=>{
+        const pct=Math.min(m.workload,100), color=m.workload>100?'var(--danger-color)':m.workload>80?'var(--warning-color)':'var(--success-color)';
+        return `<div class="dept-item">
+          <div class="dept-name" style="width:110px">${lang==='ar'?m.name.split(' ')[0]:m.name_en.split(' ')[0]}</div>
+          <div class="dept-bar-wrapper"><div class="dept-bar-fill" style="width:${pct}%;background:${color}"></div></div>
+          <div class="dept-pct">${m.workload}%</div>
+          <div style="font-size:0.72rem;color:var(--text-muted);width:36px">📊${m.score}%</div>
+          ${m.workload>100?'<span class="badge badge-danger" style="font-size:0.7rem">⚡</span>':''}
+        </div>`;
+      }).join('');
+    }
+
+    function renderTeamGrid() {
+      const c=document.getElementById('team-grid'); if(!c) return;
+      const lang=window.currentLang||'ar';
+      const statusCfg={ active:{color:'var(--success-color)',label:{ar:'نشط',en:'Active'}}, overloaded:{color:'var(--danger-color)',label:{ar:'مثقل',en:'Overloaded'}}, available:{color:'var(--secondary-color)',label:{ar:'متاح',en:'Available'}} };
+      c.innerHTML=TEAM_DATA.map(m=>{
+        const cfg=statusCfg[m.status]||statusCfg.active, completion=Math.round(m.done/m.tasks*100);
+        return `<div class="glass-card" style="padding:1.25rem">
+          <div style="display:flex;align-items:center;gap:0.875rem;margin-bottom:1rem">
+            <div class="user-avatar" style="width:48px;height:48px;font-size:1.25rem">${m.avatar}</div>
+            <div style="flex:1">
+              <div style="font-weight:700">${lang==='ar'?m.name:m.name_en}</div>
+              <div style="font-size:0.78rem;color:var(--text-secondary)">${lang==='ar'?m.role:m.role_en}</div>
+              <div style="font-size:0.72rem;color:var(--text-muted)">${m.email}</div>
+            </div>
+            <span class="badge" style="background:${cfg.color}22;color:${cfg.color};border:1px solid ${cfg.color}44;white-space:nowrap">${cfg.label[lang]}</span>
+          </div>
+          <div class="progress-info">
+            <span style="font-size:0.78rem">${lang==='ar'?'إنجاز المهام':'Task Completion'}</span>
+            <span style="font-size:0.78rem;font-weight:600">${m.done}/${m.tasks}</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill ${completion<50?'danger':completion<75?'warning':''}" style="width:${completion}%"></div></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.5rem;margin-top:0.875rem;font-size:0.75rem;text-align:center">
+            <div style="background:rgba(255,255,255,0.04);padding:0.4rem;border-radius:var(--radius-sm)">
+              <div style="font-weight:700;color:${m.workload>100?'var(--danger-color)':'var(--text-primary)'}">${m.workload}%</div>
+              <div style="color:var(--text-muted)">${lang==='ar'?'عبء العمل':'Workload'}</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.04);padding:0.4rem;border-radius:var(--radius-sm)">
+              <div style="font-weight:700;color:var(--warning-color)">${m.points}</div>
+              <div style="color:var(--text-muted)">${lang==='ar'?'نقاط':'Points'}</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.04);padding:0.4rem;border-radius:var(--radius-sm)">
+              <div style="font-weight:700;color:var(--success-color)">${m.score}%</div>
+              <div style="color:var(--text-muted)">${lang==='ar'?'أداء':'Score'}</div>
+            </div>
+          </div>
+          <div style="margin-top:0.75rem;display:flex;justify-content:space-between;align-items:center">
+            <div style="font-size:0.72rem;color:var(--text-muted)">📅 ${lang==='ar'?'انضم':'Joined'}: ${m.start}</div>
+            <button class="btn btn-outline btn-sm">${lang==='ar'?'تكليف مهمة':'Assign Task'}</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function renderProjectsTable() {
+      const c=document.getElementById('projects-table-body'); if(!c) return;
+      const lang=window.currentLang||'ar';
+      const riskCfg={ high:{class:'badge-danger',label:{ar:'عالي',en:'High'}}, medium:{class:'badge-warning',label:{ar:'متوسط',en:'Medium'}}, low:{class:'badge-success',label:{ar:'منخفض',en:'Low'}}, planning:{class:'badge-muted',label:{ar:'تخطيط',en:'Planning'}} };
+      c.innerHTML=PROJ_DATA.map(p=>{
+        const pct=p.progress, bpct=Math.round(p.spent/p.budget*100), risk=riskCfg[p.risk]||riskCfg.medium;
+        return `<tr>
+          <td>
+            <div style="font-weight:600">${lang==='ar'?p.name:p.name_en}</div>
+            <div style="font-size:0.72rem;color:var(--text-muted)">👤 ${p.manager} · 👥 ${p.team_size} · ✅ ${p.tasks_done}/${p.tasks_total} ${lang==='ar'?'مهمة':'tasks'}</div>
+          </td>
+          <td style="min-width:150px">
+            <div class="progress-info" style="font-size:0.78rem"><span>${p.tasks_done}/${p.tasks_total}</span><span>${pct}%</span></div>
+            <div class="progress-bar"><div class="progress-fill ${pct<40?'danger':pct<70?'warning':''}" style="width:${pct}%"></div></div>
+          </td>
+          <td style="font-size:0.82rem">
+            <div>${p.deadline}</div>
+            <div style="color:${p.days_left<30?'var(--danger-color)':'var(--text-muted)'}; font-size:0.72rem">${p.days_left>0?(p.days_left+' '+(lang==='ar'?'يوم':'days')):(lang==='ar'?'✓ منجز':'✓ Done')}</div>
+          </td>
+          <td style="font-size:0.78rem">
+            <div>${window.DASHBOARD.formatCurrency(p.spent)} / ${window.DASHBOARD.formatCurrency(p.budget)}</div>
+            <div style="color:${bpct>90?'var(--danger-color)':bpct>75?'var(--warning-color)':'var(--text-muted)'}">${bpct}% ${lang==='ar'?'مستخدم':'used'}</div>
+          </td>
+          <td><span class="badge ${risk.class}">${risk.label[lang]}</span></td>
+          <td><button class="btn btn-outline btn-sm">✏️</button></td>
+        </tr>`;
+      }).join('');
+    }
+
+    function renderTasksList() {
+      const c=document.getElementById('tasks-list'); if(!c) return;
+      const lang=window.currentLang||'ar';
+      const si={ done:'✅', in_progress:'🔄', pending:'⏳' };
+      const prColors={ high:'var(--danger-color)', medium:'var(--warning-color)', low:'var(--success-color)' };
+      c.innerHTML=TASKS_DATA.map(t=>`
+        <div class="task-item" id="task-${t.id}">
+          <div class="task-check ${t.status==='done'?'done':''}" onclick="toggleTask(${t.id})">${t.status==='done'?'✓':''}</div>
+          <div style="flex:1">
+            <div class="task-title" style="${t.status==='done'?'text-decoration:line-through;opacity:0.6':''}">${lang==='ar'?t.title:t.title_en}</div>
+            <div class="task-meta">
+              <span>${si[t.status]} ${t.assignee}</span>
+              <span>📁 ${lang==='ar'?t.project:t.project}</span>
+              <span>📅 ${t.due}</span>
+              <span>⏱ ${t.hours}h</span>
+              <span style="width:8px;height:8px;border-radius:50%;background:${prColors[t.priority]};display:inline-block" title="${t.priority}"></span>
+            </div>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="reassignTask(${t.id})">${lang==='ar'?'نقل':'Move'}</button>
+        </div>`).join('');
+    }
+
+    function toggleTask(id) {
+      const task=TASKS_DATA.find(t=>t.id===id);
+      if(task){ task.status=task.status==='done'?'pending':'done'; renderTasksList(); }
+    }
+    function reassignTask(id){ window.DASHBOARD.showToast(window.currentLang==='ar'?'يمكنك إعادة تكليف المهمة':'Task reassignment available','info'); }
+    function openAddTaskModal(){ window.DASHBOARD.openModal('add-task-modal'); }
+    function submitNewTask(){
+      const title = document.getElementById('new-task-title').value;
+      if(!title) return window.DASHBOARD.showToast(window.currentLang==='ar'?'الرجاء إدخال العنوان':'Please enter title','error');
+      const project = document.getElementById('new-task-project').value;
+      const priority = document.getElementById('new-task-priority').value;
+      const t = { id: Date.now(), title, title_en: title, assignee: window.DEMO.team[0].name.split(' ')[0], project, status: 'pending', due: '2026-03-30', hours: 5, priority };
+      TASKS_DATA.unshift(t);
+      renderTasksList();
+      initCharts();
+      window.DASHBOARD.closeModal('add-task-modal');
+      window.DASHBOARD.showToast(window.currentLang==='ar'?'تمت إضافة المهمة بنجاح':'Task added successfully','success');
+      document.getElementById('new-task-title').value = '';
+    }
+    function refreshDashboard(){ window.DASHBOARD.showToast(window.currentLang==='ar'?'جاري تحديث البيانات...':'Refreshing data...','info'); initCharts(); }
+
+    function initCharts() {
+      const lang=window.currentLang||'ar', D=window.DEMO;
+      const months=lang==='ar'?D.kpi_history.months_ar:D.kpi_history.months_en;
+      window.CHARTS.createLineChart('projects-chart', months, [
+        {label:lang==='ar'?'معدل الإنجاز':'Completion Rate', borderColor:'#2E86AB', data:D.kpi_history.completion},
+        {label:lang==='ar'?'المستهدف':'Target', borderColor:'#28A745', data:D.kpi_history.target, borderDash:[5,5]}
+      ]);
+      const wl=TEAM_DATA.map(m=>m.workload);
+      window.CHARTS.createBarChart('workload-chart',
+        TEAM_DATA.map(m=>lang==='ar'?m.name.split(' ')[0]:m.name_en.split(' ')[0]),
+        [{label:lang==='ar'?'نسبة الإشغال':'Workload %', data:wl, backgroundColor:wl.map(w=>w>100?'rgba(248,81,73,0.7)':w>80?'rgba(227,179,65,0.7)':'rgba(63,185,80,0.7)')}]
+      );
+      const done=TASKS_DATA.filter(t=>t.status==='done').length, inprog=TASKS_DATA.filter(t=>t.status==='in_progress').length, pend=TASKS_DATA.filter(t=>t.status==='pending').length;
+      window.CHARTS.createDoughnutChart('tasks-doughnut',
+        [lang==='ar'?'مكتملة':'Done', lang==='ar'?'جارية':'In Progress', lang==='ar'?'معلقة':'Pending'],
+        [done,inprog,pend], ['#3fb950','#e3b341','#8b949e']
+      );
+      
+      const highTasks = TASKS_DATA.filter(t=>t.priority==='high').length;
+      const mediumTasks = TASKS_DATA.filter(t=>t.priority==='medium').length;
+      const lowTasks = TASKS_DATA.filter(t=>t.priority==='low').length;
+      if(document.getElementById('tasks-priority-chart')) {
+        window.CHARTS.createBarChart('tasks-priority-chart',
+          [lang==='ar'?'عالية':'High', lang==='ar'?'متوسطة':'Medium', lang==='ar'?'منخفضة':'Low'],
+          [{
+            label: lang==='ar'?'عدد المهام':'Tasks Count',
+            data: [highTasks, mediumTasks, lowTasks],
+            backgroundColor: ['rgba(248,81,73,0.7)', 'rgba(227,179,65,0.7)', 'rgba(63,185,80,0.7)']
+          }]
+        );
+      }
+    }
+    
+    function initManagerExtraCharts() {
+      const D = window.DEMO;
+      const lang = window.currentLang || 'ar';
+      
+      if(document.getElementById('team-skills-chart')) {
+        window.CHARTS.createBarChart('team-skills-chart',
+          lang === 'ar' ? ['التطوير', 'التصميم', 'الإدارة', 'الجودة', 'الدعم'] : ['Development', 'Design', 'Management', 'QA', 'Support'],
+          [{
+            label: lang === 'ar' ? 'عدد الموظفين بالمهارة' : 'Employees with Skill',
+            data: [5, 3, 2, 4, 2],
+            backgroundColor: 'rgba(46,134,171,0.7)'
+          }]
+        );
+      }
+      
+      if(document.getElementById('projects-budget-chart')) {
+        const topProjects = D.projects.slice(0, 4);
+        window.CHARTS.createDoughnutChart('projects-budget-chart',
+          topProjects.map(p => lang === 'ar' ? p.name : p.name_en),
+          topProjects.map(p => p.budget),
+          ['#2E86AB', '#3fb950', '#e3b341', '#f85149']
+        );
+      }
+      
+      if(document.getElementById('ai-issues-chart')) {
+        window.CHARTS.createBarChart('ai-issues-chart',
+          lang === 'ar' ? ['تأخير التسليم', 'عجز الميزانية', 'ضغط العمل', 'نقص الموارد'] : ['Delivery Delay', 'Budget Deficit', 'Workload', 'Resource Shortage'],
+          [{
+            label: lang === 'ar' ? 'الاحتمالية %' : 'Probability %',
+            data: [65, 45, 80, 55],
+            backgroundColor: 'rgba(248,81,73,0.7)'
+          }]
+        );
+      }
+      
+      if(document.getElementById('ai-bottlenecks-chart')) {
+        window.CHARTS.createRadarChart('ai-bottlenecks-chart',
+          lang === 'ar' ? ['الموارد البشرية', 'الميزانية', 'الوقت المفترض', 'الاعتماديات التقنية', 'تغيير المتطلبات'] : ['HR', 'Budget', 'Time Est.', 'Tech Deps', 'Req Changes'],
+          [{
+            label: lang === 'ar' ? 'مستوى الخطر' : 'Risk Level',
+            data: [85, 40, 70, 90, 60],
+            borderColor: '#f85149',
+            backgroundColor: window.CHARTS.color ? window.CHARTS.color('#f85149', 0.15) : 'rgba(248,81,73,0.15)'
+          }]
+        );
+      }
+    }
+
+    async function init() {
+      const profile=await window.AUTH.checkPageAccess('dept_manager');
+      if(!profile) return;
+      await window.DASHBOARD.initializeApp();
+      window.DASHBOARD.renderSidebarUser(profile);
+      window.DASHBOARD.initSidebar();
+
+      // Update stats from DEMO data
+      const D=window.DEMO;
+      document.getElementById('stat-members').textContent=D.team.length;
+      document.getElementById('stat-projects').textContent=D.projects.filter(p=>p.status==='active').length;
+      document.getElementById('stat-completion').textContent=D.performance.completion_rate+'%';
+      document.getElementById('stat-risks').textContent=D.alerts.filter(a=>a.severity==='high').length;
+      document.getElementById('ai-alerts-badge').textContent=D.alerts.filter(a=>a.severity==='high').length;
+
+      renderTeamPerfBars();
+      renderTeamGrid();
+      renderProjectsTable();
+      renderTasksList();
+
+      const rawDataEl=document.getElementById('ai-raw-data');
+      if(rawDataEl){
+        const data=getDashboardData();
+        rawDataEl.innerHTML=Object.entries(data).map(([k,v])=>`<div style="margin-bottom:0.5rem"><strong style="color:var(--text-primary)">${k}:</strong> ${typeof v==='object'?JSON.stringify(v).substring(0,80)+'...':v}</div>`).join('');
+      }
+      setTimeout(initCharts,100);
+      setTimeout(()=>{ window.AI.runAIAnalysis(getDashboardData(),document.getElementById('ai-results'),null); },1500);
+    }
+    document.addEventListener('DOMContentLoaded',init);
+  </script>
+</body>
+</html>

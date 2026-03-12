@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة الموظف</title>
+  <meta name="description" content="لوحة إدارة المهام الشخصية والتطوير المهني">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="bg-mesh"></div>
+  <div class="app-shell" id="app-shell">
+
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">👤</div>
+        <div class="logo-text">
+          <h1 data-company-name>شركة المستقبل</h1>
+          <span data-ar="لوحة الموظف" data-en="Employee Dashboard">لوحة الموظف</span>
+        </div>
+      </div>
+      <div class="sidebar-user">
+        <div class="user-avatar" id="sidebar-avatar">ع</div>
+        <div class="user-info">
+          <div class="user-name" id="sidebar-name">علي الموظف</div>
+          <div class="user-role" id="sidebar-role" data-ar="موظف" data-en="Employee">موظف</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section-title" data-ar="لوحتي" data-en="My Dashboard">لوحتي</div>
+        <a id="nav-overview" class="nav-item active" onclick="showSection('overview')">
+          <span class="nav-icon">🏠</span><span class="nav-label" data-ar="نظرة عامة" data-en="Overview">نظرة عامة</span>
+        </a>
+        <a id="nav-tasks" class="nav-item" onclick="showSection('tasks')">
+          <span class="nav-icon">✅</span><span class="nav-label" data-ar="مهامي" data-en="My Tasks">مهامي</span>
+          <span class="nav-badge" id="pending-badge">3</span>
+        </a>
+        <a id="nav-idp" class="nav-item" onclick="showSection('idp')">
+          <span class="nav-icon">🎓</span><span class="nav-label" data-ar="خطة تطوري" data-en="My IDP">خطة تطوري</span>
+        </a>
+        <a id="nav-badges" class="nav-item" onclick="showSection('badges')">
+          <span class="nav-icon">🏆</span><span class="nav-label" data-ar="إنجازاتي" data-en="My Achievements">إنجازاتي</span>
+        </a>
+        <a id="nav-leaderboard" class="nav-item" onclick="showSection('leaderboard')">
+          <span class="nav-icon">📊</span><span class="nav-label" data-ar="لوحة الشرف" data-en="Leaderboard">لوحة الشرف</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="nav-item" id="logout-btn" style="color:var(--danger-color)">
+          <span class="nav-icon">🚪</span><span class="nav-label" data-ar="تسجيل الخروج" data-en="Logout">تسجيل الخروج</span>
+        </button>
+      </div>
+    </aside>
+
+    <button class="sidebar-toggle" onclick="window.DASHBOARD.toggleSidebar()">◀</button>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-title" id="section-title" data-ar="نظرة عامة" data-en="Overview">نظرة عامة</div>
+        <div class="topbar-actions">
+          <button id="lang-toggle" class="btn btn-outline btn-sm lang-toggle">EN</button>
+        </div>
+      </header>
+
+      <div class="page-content">
+
+        <!-- OVERVIEW -->
+        <div id="section-overview">
+          <div class="page-header">
+            <h2 id="welcome-msg" data-ar="مرحباً! 👋" data-en="Welcome! 👋">مرحباً! 👋</h2>
+            <p data-ar="تابع تقدمك وإنجازاتك اليومية" data-en="Track your daily progress and achievements">تابع تقدمك وإنجازاتك اليومية</p>
+          </div>
+
+          <!-- Stats -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon" style="background:rgba(46,134,171,0.15)">✅</div>
+              <div class="stat-value" id="stat-done">7</div>
+              <div class="stat-label" data-ar="مهام منجزة" data-en="Tasks Done">مهام منجزة</div>
+              <div class="stat-change positive">↑ 2 <span data-ar="هذا الأسبوع" data-en="this week">هذا الأسبوع</span></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background:rgba(227,179,65,0.15)">⏳</div>
+              <div class="stat-value" id="stat-pending">3</div>
+              <div class="stat-label" data-ar="مهام معلقة" data-en="Pending Tasks">مهام معلقة</div>
+              <div class="stat-change">📅 <span data-ar="قريباً" data-en="upcoming">قريباً</span></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background:rgba(227,179,65,0.15)">🏆</div>
+              <div class="stat-value" id="stat-points" style="color:var(--warning-color)">820</div>
+              <div class="stat-label" data-ar="نقاط الإنجاز" data-en="Achievement Points">نقاط الإنجاز</div>
+              <div class="stat-change positive">⭐ <span data-ar="المرتبة الثالثة" data-en="Rank #3">المرتبة الثالثة</span></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background:rgba(63,185,80,0.15)">📈</div>
+              <div class="stat-value" id="stat-idp">65%</div>
+              <div class="stat-label" data-ar="تقدم IDP" data-en="IDP Progress">تقدم IDP</div>
+              <div class="stat-change positive">↑ 10%</div>
+            </div>
+          </div>
+
+          <!-- Charts & quick tasks -->
+          <div class="content-grid content-grid-6040">
+            <div class="glass-card" style="padding:1.5rem">
+              <div class="card-header">
+                <div class="card-title">📈 <span data-ar="إنجازاتي الأسبوعية" data-en="My Weekly Progress">إنجازاتي الأسبوعية</span></div>
+              </div>
+              <div class="chart-container">
+                <canvas id="my-progress-chart"></canvas>
+              </div>
+            </div>
+            <div class="glass-card" style="padding:1.5rem">
+              <div class="card-header">
+                <div class="card-title">✅ <span data-ar="مهامي العاجلة" data-en="Urgent Tasks">مهامي العاجلة</span></div>
+                <button class="btn btn-outline btn-sm" onclick="showSection('tasks')"><span data-ar="كل المهام" data-en="All Tasks">كل المهام</span></button>
+              </div>
+              <div id="quick-tasks"></div>
+            </div>
+          </div>
+
+          <!-- Earned badges preview -->
+          <div class="glass-card" style="padding:1.5rem;margin-top:1.25rem">
+            <div class="card-header">
+              <div class="card-title">🏆 <span data-ar="آخر إنجازاتي" data-en="Recent Achievements">آخر إنجازاتي</span></div>
+              <button class="btn btn-outline btn-sm" onclick="showSection('badges')"><span data-ar="عرض الكل" data-en="View All">عرض الكل</span></button>
+            </div>
+            <div id="badges-preview" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:0.75rem;"></div>
+          </div>
+          
+          <div class="content-grid content-grid-2" style="margin-top:1.25rem">
+            <div class="glass-card" style="padding:1.5rem">
+              <div class="card-title" style="margin-bottom:1rem">⏳ <span data-ar="الوقت المستغرق لكل مشروع" data-en="Time Spent per Project">الوقت المستغرق لكل مشروع</span></div>
+              <div class="chart-container">
+                <canvas id="time-per-project-chart"></canvas>
+              </div>
+            </div>
+            <div class="glass-card" style="padding:1.5rem">
+              <div class="card-title" style="margin-bottom:1rem">🌟 <span data-ar="تطور نقاط إنجازاتي" data-en="Achievement Points Trend">تطور نقاط إنجازاتي</span></div>
+              <div class="chart-container">
+                <canvas id="overview-points-chart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TASKS -->
+        <div id="section-tasks" style="display:none">
+          <div class="page-header">
+            <h2 data-ar="مهامي" data-en="My Tasks">مهامي</h2>
+          </div>
+          <div class="content-grid content-grid-6040">
+            <div class="glass-card" style="padding:1.5rem">
+              <div class="card-header">
+                <div class="card-title" data-ar="قائمة المهام" data-en="Task List">قائمة المهام</div>
+                <div style="display:flex;gap:0.5rem">
+                  <button class="btn btn-outline btn-sm filter-btn active" data-filter="all" onclick="filterTasks('all')"><span data-ar="الكل" data-en="All">الكل</span></button>
+                  <button class="btn btn-outline btn-sm filter-btn" data-filter="pending" onclick="filterTasks('pending')"><span data-ar="معلقة" data-en="Pending">معلقة</span></button>
+                  <button class="btn btn-outline btn-sm filter-btn" data-filter="done" onclick="filterTasks('done')"><span data-ar="منجزة" data-en="Done">منجزة</span></button>
+                </div>
+              </div>
+              <div id="my-tasks-list"></div>
+            </div>
+            <div>
+              <div class="glass-card" style="padding:1.5rem;margin-bottom:1.25rem">
+                <div class="card-title" style="margin-bottom:1rem">📊 <span data-ar="حالة المهام" data-en="Tasks Status">حالة المهام</span></div>
+                <div class="chart-container chart-container-sm">
+                  <canvas id="tasks-time-chart"></canvas>
+                </div>
+                <div style="margin-top:1.5rem">
+                  <div class="card-title" style="margin-bottom:0.875rem">⏱ <span data-ar="ساعات هذا الأسبوع" data-en="Hours This Week">ساعات هذا الأسبوع</span></div>
+                  <div style="font-size:2rem;font-weight:700;color:var(--secondary-color);text-align:center">28h</div>
+                  <div style="text-align:center;font-size:0.8rem;color:var(--text-secondary);margin-top:0.25rem" data-ar="من أصل 40 ساعة" data-en="out of 40 hours">من أصل 40 ساعة</div>
+                  <div class="progress-bar" style="margin-top:0.5rem"><div class="progress-fill" style="width:70%"></div></div>
+                </div>
+              </div>
+              
+              <div class="glass-card" style="padding:1.5rem">
+                <div class="card-title" style="margin-bottom:1rem">📈 <span data-ar="التقدير مقابل الفعلي" data-en="Estimated vs Actual">التقدير مقابل الفعلي</span></div>
+                <div class="chart-container chart-container-sm">
+                  <canvas id="tasks-est-chart"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- IDP -->
+        <div id="section-idp" style="display:none">
+          <div class="page-header">
+            <h2 data-ar="خطة التطوير الفردية (IDP)" data-en="Individual Development Plan (IDP)">خطة التطوير الفردية (IDP)</h2>
+            <p data-ar="تتبع تقدمك في تطوير مهاراتك المهنية" data-en="Track your professional skill development">تتبع تقدمك في تطوير مهاراتك المهنية</p>
+          </div>
+          <div class="content-grid content-grid-6040">
+            <div>
+              <div id="idp-list"></div>
+              <button class="btn btn-outline" style="margin-bottom:1.25rem" onclick="window.DASHBOARD.showToast(window.currentLang === 'ar' ? 'تتطلب إذن المدير لإضافة خطة جديدة' : 'Requires manager approval for new plan', 'info')">+ <span data-ar="إضافة هدف جديد" data-en="Add New Goal">إضافة هدف جديد</span></button>
+              
+              <div class="glass-card" style="padding:1.5rem">
+                <div class="card-title" style="margin-bottom:1rem">📈 <span data-ar="سرعة التعلم والتطوير" data-en="Learning Velocity">سرعة التعلم والتطوير</span></div>
+                <div class="chart-container" style="height:250px">
+                  <canvas id="learning-velocity-chart"></canvas>
+                </div>
+              </div>
+            </div>
+            <div class="glass-card" style="padding:1.5rem;height:fit-content">
+              <div class="card-title" style="margin-bottom:1rem">📊 <span data-ar="توزيع المهارات" data-en="Skills Distribution">توزيع المهارات</span></div>
+              <div class="chart-container" style="height:250px">
+                <canvas id="skills-radar"></canvas>
+              </div>
+            </div>
+            <div class="glass-card" style="padding:1.5rem;margin-top:1.25rem;height:fit-content">
+              <div class="card-title" style="margin-bottom:1rem">🎓 <span data-ar="المسارات التدريبية" data-en="Training Tracks">المسارات التدريبية</span></div>
+              <div class="chart-container" style="height:220px">
+                <canvas id="training-tracks-chart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BADGES -->
+        <div id="section-badges" style="display:none">
+          <div class="page-header">
+            <h2 data-ar="إنجازاتي وشاراتي" data-en="My Achievements & Badges">إنجازاتي وشاراتي</h2>
+          </div>
+          <div class="content-grid content-grid-6040">
+            <div class="glass-card" style="padding:1.5rem">
+              <div class="card-title" style="margin-bottom:1.25rem">🏆 <span data-ar="مجموعة الشارات" data-en="Badge Collection">مجموعة الشارات</span></div>
+              <div id="badges-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:0.875rem;"></div>
+            </div>
+            <div>
+              <div class="glass-card" style="padding:1.5rem;margin-bottom:1.25rem;text-align:center">
+                <div style="font-size:3rem;margin-bottom:0.5rem">⭐</div>
+                <div style="font-size:2rem;font-weight:700;color:var(--warning-color)" id="total-points">820</div>
+                <div style="color:var(--text-secondary);font-size:0.875rem" data-ar="نقاط الإنجاز الإجمالية" data-en="Total Achievement Points">نقاط الإنجاز الإجمالية</div>
+                <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--glass-border)">
+                  <div style="font-size:0.875rem;color:var(--text-secondary)" data-ar="ترتيبك في الفريق" data-en="Your Team Rank">ترتيبك في الفريق</div>
+                  <div style="font-size:1.75rem;font-weight:700;color:var(--secondary-color)">🥉 #3</div>
+                </div>
+              </div>
+              <div class="glass-card" style="padding:1.5rem">
+                <div class="card-title" style="margin-bottom:0.875rem">📈 <span data-ar="نقاط هذا الشهر" data-en="This Month's Points">نقاط هذا الشهر</span></div>
+                <div class="chart-container chart-container-sm">
+                  <canvas id="points-chart"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LEADERBOARD -->
+        <div id="section-leaderboard" style="display:none">
+          <div class="page-header">
+            <h2 data-ar="لوحة الشرف الشهرية" data-en="Monthly Leaderboard">لوحة الشرف الشهرية</h2>
+            <p data-ar="أفضل 5 موظفين هذا الشهر" data-en="Top 5 employees this month">أفضل 5 موظفين هذا الشهر</p>
+          </div>
+          <div class="content-grid content-grid-6040">
+            <div class="glass-card" style="padding:1.5rem">
+              <div id="leaderboard-list"></div>
+            </div>
+            <div class="glass-card" style="padding:1.5rem">
+              <div class="card-title" style="margin-bottom:1rem">📊 <span data-ar="مقارنة الفريق" data-en="Team Comparison">مقارنة الفريق</span></div>
+              <div class="chart-container chart-container-lg">
+                <canvas id="leaderboard-chart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/gamification.js"></script>
+  <script src="js/demo-data.js"></script>
+  <script>
+    // Use centralized DEMO data
+    const MY_TASKS = window.DEMO.tasks;
+    const MY_IDP = window.DEMO.idp;
+
+    let taskFilter = 'all';
+
+    function showSection(name) {
+      ['overview', 'tasks', 'idp', 'badges', 'leaderboard'].forEach(s => {
+        document.getElementById('section-' + s).style.display = s === name ? '' : 'none';
+      });
+      ['overview', 'tasks', 'idp', 'badges', 'leaderboard'].forEach(s => {
+        const el = document.getElementById('nav-' + s);
+        if (el) el.classList.toggle('active', s === name);
+      });
+      const titles = {
+        overview: { ar: 'نظرة عامة', en: 'Overview' },
+        tasks: { ar: 'مهامي', en: 'My Tasks' },
+        idp: { ar: 'خطة التطوير IDP', en: 'Development Plan IDP' },
+        badges: { ar: 'إنجازاتي', en: 'My Achievements' },
+        leaderboard: { ar: 'لوحة الشرف', en: 'Leaderboard' }
+      };
+      const lang = window.currentLang || 'ar';
+      const tel = document.getElementById('section-title');
+      if (tel && titles[name]) tel.textContent = titles[name][lang];
+      if (name === 'leaderboard') initLeaderboardChart();
+      setTimeout(initEmployeeExtraCharts, 50);
+    }
+
+    function filterTasks(filter) {
+      taskFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-filter') === filter));
+      renderMyTasks();
+    }
+
+    function renderMyTasks() {
+      const container = document.getElementById('my-tasks-list');
+      if (!container) return;
+      const lang = window.currentLang || 'ar';
+      const filtered = taskFilter === 'all' ? MY_TASKS : MY_TASKS.filter(t => t.status === taskFilter);
+      const priorityColors = { high: 'var(--danger-color)', medium: 'var(--warning-color)', low: 'var(--success-color)' };
+      const statusIcons = { done: '✅', in_progress: '🔄', pending: '⏳' };
+
+      container.innerHTML = filtered.map(t => `
+        <div class="task-item" id="task-${t.id}">
+          <div class="task-check ${t.status === 'done' ? 'done' : ''}" onclick="completeTask(${t.id})">${t.status === 'done' ? '✓' : ''}</div>
+          <div style="flex:1">
+            <div class="task-title" style="${t.status === 'done' ? 'text-decoration:line-through;opacity:0.6' : ''}">${t.title}</div>
+            <div class="task-meta">
+              <span>${statusIcons[t.status]}</span>
+              <span>📁 ${t.project}</span>
+              <span>📅 ${t.due}</span>
+              <span>⏱ ${t.hours}h</span>
+              <span style="width:8px;height:8px;border-radius:50%;background:${priorityColors[t.priority] || 'var(--text-muted)'};display:inline-block"></span>
+            </div>
+          </div>
+          ${t.status !== 'done' ? `<button class="btn btn-success btn-sm" onclick="completeTask(${t.id})">${lang === 'ar' ? 'أنجزت' : 'Done'}</button>` : ''}
+        </div>
+      `).join('') || `<div class="empty-state"><div class="empty-icon">✅</div><p>${lang === 'ar' ? 'لا توجد مهام بهذا الفلتر' : 'No tasks match this filter'}</p></div>`;
+    }
+
+    async function completeTask(id) {
+      const task = MY_TASKS.find(t => t.id === id);
+      if (task && task.status !== 'done') {
+        const demoMode = !!sessionStorage.getItem('demo_user') || window.SUPABASE_URL === 'YOUR_SUPABASE_URL';
+        if (!demoMode) {
+          try {
+            await window.supabaseClient.from('tasks').update({ status: 'done' }).eq('id', id);
+          } catch(e) { console.error('Error completing task in DB', e); }
+        }
+        task.status = 'done';
+        renderMyTasks();
+        renderQuickTasks();
+        window.DASHBOARD.showToast(window.currentLang === 'ar' ? '🎉 أحسنت! تم إنجاز المهمة' : '🎉 Great! Task completed', 'success');
+      }
+    }
+
+    function renderQuickTasks() {
+      const container = document.getElementById('quick-tasks');
+      if (!container) return;
+      const lang = window.currentLang || 'ar';
+      const urgent = MY_TASKS.filter(t => t.status !== 'done' && t.priority === 'high').slice(0, 3);
+      container.innerHTML = urgent.map(t => `
+        <div class="task-item" style="margin-bottom:0.5rem">
+          <div class="task-check" onclick="completeTask(${t.id})"></div>
+          <div style="flex:1">
+            <div class="task-title">${t.title}</div>
+            <div class="task-meta"><span>📅 ${t.due}</span><span>⏱ ${t.hours}h</span></div>
+          </div>
+        </div>
+      `).join('') || `<div class="empty-state" style="padding:1.5rem"><div class="empty-icon" style="font-size:2rem">🎉</div><p>${lang === 'ar' ? 'لا مهام عاجلة - رائع!' : 'No urgent tasks - Great!'}</p></div>`;
+    }
+
+    function renderIDPList() {
+      const container = document.getElementById('idp-list');
+      if (!container) return;
+      const lang = window.currentLang || 'ar';
+      container.innerHTML = MY_IDP.map(plan => `
+        <div class="idp-card">
+          <div class="idp-header">
+            <div class="idp-target">${lang === 'ar' ? plan.skill : plan.skill_en}</div>
+            <div class="idp-deadline">📅 ${plan.deadline}</div>
+          </div>
+          ${plan.mentor ? `<div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.5rem">🎓 ${lang === 'ar' ? 'المرشد' : 'Mentor'}: <strong style="color:var(--secondary-color)">${plan.mentor}</strong></div>` : ''}
+          <div class="progress-info">
+            <span style="font-size:0.78rem;color:var(--text-secondary)">${lang === 'ar' ? 'التقدم' : 'Progress'}</span>
+            <span style="font-size:0.78rem;font-weight:600">${plan.progress}%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill ${plan.progress < 40 ? 'warning' : ''}" style="width:${plan.progress}%"></div></div>
+          ${plan.resources ? `<div style="margin-top:0.625rem;font-size:0.72rem;color:var(--text-muted)">
+            📚 ${plan.resources.slice(0,2).join(' · ')}
+          </div>` : ''}
+          <div style="display:flex;justify-content:flex-end;margin-top:0.75rem;gap:0.5rem">
+            <button class="btn btn-outline btn-sm" onclick="updateIDPProgress('${plan.skill}')">📈 ${lang === 'ar' ? 'تحديث' : 'Update'}</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function updateIDPProgress(skill) {
+      const plan = MY_IDP.find(p => p.skill === skill || p.skillEn === skill);
+      if (!plan) return;
+      const newVal = Math.min(plan.progress + 5, 100);
+      
+      const demoMode = !!sessionStorage.getItem('demo_user') || window.SUPABASE_URL === 'YOUR_SUPABASE_URL';
+      if (!demoMode && plan.id) {
+         try {
+            await window.supabaseClient.from('development_plans').update({ progress: newVal }).eq('id', plan.id);
+         } catch(e) { console.error('Error updating IDP in DB', e); }
+      }
+      
+      plan.progress = newVal;
+      renderIDPList();
+      window.DASHBOARD.showToast(window.currentLang === 'ar' ? `تم تحديث تقدم ${skill} إلى ${newVal}%` : `${skill} progress updated to ${newVal}%`, 'success');
+    }
+
+    function initCharts() {
+      const lang = window.currentLang || 'ar', D = window.DEMO;
+      const days = lang === 'ar' ? D.weekly_hours.days_ar : D.weekly_hours.days_en;
+
+      window.CHARTS.createBarChart('my-progress-chart', days, [{
+        label: lang === 'ar' ? 'ساعات العمل' : 'Work Hours',
+        data: D.weekly_hours.hours,
+        backgroundColor: 'rgba(46,134,171,0.7)'
+      }, {
+        label: lang === 'ar' ? 'مهام منجزة' : 'Tasks Done',
+        data: D.weekly_hours.tasks,
+        backgroundColor: 'rgba(63,185,80,0.7)'
+      }]);
+      
+      if(document.getElementById('points-chart')) {
+        const months = lang === 'ar' ? ['نوفمبر','ديسمبر','يناير','فبراير','مارس'] : ['Nov','Dec','Jan','Feb','Mar'];
+        window.CHARTS.createLineChart('points-chart', months, [{
+          label: lang === 'ar' ? 'نقاط' : 'Points',
+          data: [650, 680, 720, 780, 820],
+          borderColor: '#e3b341'
+        }]);
+      }
+
+      const done = MY_TASKS.filter(t => t.status === 'done').length;
+      const inProg = MY_TASKS.filter(t => t.status === 'in_progress').length;
+      const pending = MY_TASKS.filter(t => t.status === 'pending').length;
+      window.CHARTS.createDoughnutChart('tasks-time-chart',
+        [lang === 'ar' ? 'منجزة' : 'Done', lang === 'ar' ? 'جارية' : 'In Progress', lang === 'ar' ? 'معلقة' : 'Pending'],
+        [done, inProg, pending],
+        ['#3fb950', '#e3b341', '#8b949e']
+      );
+
+      window.CHARTS.createRadarChart('skills-radar',
+        lang === 'ar'
+          ? ['JavaScript', 'React Native', 'Node.js', 'SQL', 'DevOps', 'القيادة']
+          : ['JavaScript', 'React Native', 'Node.js', 'SQL', 'DevOps', 'Leadership'],
+        [{ label: lang === 'ar' ? 'مستواي الحالي' : 'Current Level', borderColor: '#2E86AB', data: [82, 65, 60, 78, 38, 40] },
+         { label: lang === 'ar' ? 'الهدف' : 'Target', borderColor: '#28A745', data: [90, 80, 75, 85, 70, 70], borderDash: [5,5] }]
+      );
+
+      const months = lang === 'ar' ? ['يناير', 'فبراير', 'مارس'] : ['Jan', 'Feb', 'Mar'];
+      window.CHARTS.createLineChart('points-chart', months, [
+        { label: lang === 'ar' ? 'نقاطي' : 'My Points', borderColor: '#e3b341', data: [650, 740, 820] }
+      ]);
+    }
+
+    function initEmployeeExtraCharts() {
+      const lang = window.currentLang || 'ar';
+      
+      if(document.getElementById('tasks-est-chart')) {
+        window.CHARTS.createBarChart('tasks-est-chart',
+          lang === 'ar' ? ['م1', 'م2', 'م3', 'م4'] : ['T1', 'T2', 'T3', 'T4'],
+          [
+            {label: lang === 'ar' ? 'الوقت المقدر' : 'Estimated', data: [8, 5, 12, 4], backgroundColor: 'rgba(46,134,171,0.7)'},
+            {label: lang === 'ar' ? 'الوقت الفعلي' : 'Actual', data: [7.5, 6, 11, 4.5], backgroundColor: 'rgba(227,179,65,0.7)'}
+          ]
+        );
+      }
+      
+      if(document.getElementById('learning-velocity-chart')) {
+        const weeks = lang === 'ar' ? ['أسبوع 1', 'أسبوع 2', 'أسبوع 3', 'أسبوع 4'] : ['W1', 'W2', 'W3', 'W4'];
+        window.CHARTS.createLineChart('learning-velocity-chart', weeks, [
+          {label: lang === 'ar' ? 'ساعات التعلم' : 'Learning Hours', data: [4, 6, 5, 8], borderColor: '#3fb950'}
+        ]);
+      }
+      
+      if(document.getElementById('time-per-project-chart')) {
+        window.CHARTS.createDoughnutChart('time-per-project-chart',
+          lang === 'ar' ? ['تطبيق الجوال', 'الخوادم السحابية', 'الموقع الإلكتروني'] : ['Mobile App', 'Cloud Servers', 'Website'],
+          [25, 15, 10],
+          ['#2E86AB', '#e3b341', '#6f42c1']
+        );
+      }
+      
+      if(document.getElementById('overview-points-chart')) {
+        const months = lang === 'ar' ? ['ديسمبر', 'يناير', 'فبراير', 'مارس'] : ['Dec', 'Jan', 'Feb', 'Mar'];
+        window.CHARTS.createBarChart('overview-points-chart', months, [{
+          label: lang === 'ar' ? 'النقاط المكتسبة' : 'Points Earned',
+          data: [120, 150, 90, 220],
+          backgroundColor: 'rgba(227,179,65,0.7)'
+        }]);
+      }
+      
+      if(document.getElementById('training-tracks-chart')) {
+        window.CHARTS.createDoughnutChart('training-tracks-chart',
+          lang === 'ar' ? ['مكتملة', 'قيد التقدم', 'لم تبدأ'] : ['Done', 'In Progress', 'Not Started'],
+          [3, 2, 1],
+          ['#28A745', '#e3b341', '#8b949e']
+        );
+      }
+    }
+
+    function initLeaderboardChart() {
+      const lb = window.DEMO.leaderboard;
+      const lang = window.currentLang || 'ar';
+      window.CHARTS.createBarChart('leaderboard-chart',
+        lb.map(u => lang === 'ar' ? u.name.split(' ')[0] : u.name_en.split(' ')[0]),
+        [{
+          label: lang === 'ar' ? 'النقاط' : 'Points',
+          data: lb.map(u => u.points),
+          backgroundColor: ['rgba(227,179,65,0.85)', 'rgba(180,180,180,0.7)', 'rgba(180,100,60,0.7)',
+            'rgba(46,134,171,0.55)', 'rgba(46,134,171,0.45)', 'rgba(46,134,171,0.35)', 'rgba(46,134,171,0.25)']
+        }]
+      );
+    }
+
+    async function init() {
+      const profile = await window.AUTH.checkPageAccess('employee');
+      if (!profile) return;
+      await window.DASHBOARD.initializeApp();
+      window.DASHBOARD.renderSidebarUser(profile);
+      window.DASHBOARD.initSidebar();
+
+      // Welcome msg
+      const name = profile.full_name ? profile.full_name.split(' ')[0] : '';
+      const lang = window.currentLang || 'ar';
+      const welcomeEl = document.getElementById('welcome-msg');
+      if (welcomeEl) welcomeEl.textContent = lang === 'ar' ? `مرحباً ${name}! 👋` : `Welcome ${name}! 👋`;
+
+      // Update stats
+      const D = window.DEMO;
+      const myMember = D.team.find(m => m.id === 'u4') || D.team[0];
+      document.getElementById('stat-done').textContent = myMember ? myMember.done : 7;
+      document.getElementById('stat-pending').textContent = myMember ? (myMember.tasks - myMember.done) : 4;
+      document.getElementById('stat-points').textContent = myMember ? myMember.points : 820;
+      const myRank = D.leaderboard.find(u => u.id === 'u4');
+      if (myRank) {
+        const rankEmojis = ['🥇','🥈','🥉','4️⃣','5️⃣','6️⃣','7️⃣'];
+        document.getElementById('stat-points').nextElementSibling.nextElementSibling.textContent = `${rankEmojis[myRank.rank-1] || ''} ${window.currentLang==='ar'?'المرتبة':'Rank'} #${myRank.rank}`;
+      }
+      const avgIdp = Math.round(D.idp.reduce((s,i) => s+i.progress, 0) / D.idp.length);
+      document.getElementById('stat-idp').textContent = avgIdp + '%';
+      document.getElementById('pending-badge').textContent = MY_TASKS.filter(t=>t.status!=='done').length;
+
+      renderQuickTasks();
+      renderMyTasks();
+      renderIDPList();
+
+      // Badges using GAMIFICATION data
+      const badgeTypes = (window.companySettings || window.DASHBOARD.DEFAULT_SETTINGS).badge_types || window.DASHBOARD.DEFAULT_SETTINGS.badge_types;
+      const earnedBadges = window.GAMIFICATION?.DEMO_EMPLOYEE_BADGES['demo-employee-id'] || [];
+      if (window.GAMIFICATION) {
+        window.GAMIFICATION.renderBadgeGrid(document.getElementById('badges-grid'), earnedBadges, badgeTypes);
+        const previewContainer = document.getElementById('badges-preview');
+        if (previewContainer) window.GAMIFICATION.renderBadgeGrid(previewContainer, earnedBadges.slice(0,4), badgeTypes);
+        window.GAMIFICATION.renderLeaderboard(document.getElementById('leaderboard-list'), D.leaderboard);
+      }
+
+      setTimeout(initCharts, 100);
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>

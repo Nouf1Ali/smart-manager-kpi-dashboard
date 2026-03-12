@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة المدير التنفيذي - CEO</title>
+  <meta name="description" content="نظرة تنفيذية شاملة على أداء الشركة والأقسام">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="bg-mesh"></div>
+  <div class="app-shell" id="app-shell">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">🦅</div>
+        <div class="logo-text">
+          <h1 data-company-name>شركة المستقبل</h1>
+          <span data-ar="نظرة تنفيذية" data-en="Executive View">نظرة تنفيذية</span>
+        </div>
+      </div>
+      <div class="sidebar-user">
+        <div class="user-avatar" id="sidebar-avatar">أ</div>
+        <div class="user-info">
+          <div class="user-name" id="sidebar-name">المدير التنفيذي</div>
+          <div class="user-role">CEO</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section-title" data-ar="نظرة الطائر" data-en="Bird's Eye View">نظرة الطائر</div>
+        <a id="nav-kpis" class="nav-item active" onclick="showSection('kpis')">
+          <span class="nav-icon">📊</span><span class="nav-label" data-ar="مؤشرات الأداء" data-en="KPI Dashboard">مؤشرات الأداء</span>
+        </a>
+        <a id="nav-departments" class="nav-item" onclick="showSection('departments')">
+          <span class="nav-icon">🏢</span><span class="nav-label" data-ar="الأقسام" data-en="Departments">الأقسام</span>
+        </a>
+        <a id="nav-financial" class="nav-item" onclick="showSection('financial')">
+          <span class="nav-icon">💰</span><span class="nav-label" data-ar="المالية" data-en="Financial">المالية</span>
+        </a>
+        <a id="nav-alerts" class="nav-item" onclick="showSection('alerts')">
+          <span class="nav-icon">⚠️</span>
+          <span class="nav-label" data-ar="التنبيهات الحرجة" data-en="Critical Alerts">التنبيهات الحرجة</span>
+          <span class="nav-badge">2</span>
+        </a>
+        <div class="nav-section-title" data-ar="أدوات" data-en="Tools">أدوات</div>
+        <a id="nav-ai-ceo" class="nav-item" onclick="showSection('ai')">
+          <span class="nav-icon">🤖</span><span class="nav-label" data-ar="التحليل التنفيذي" data-en="Executive AI">التحليل التنفيذي</span>
+        </a>
+        <a class="nav-item" href="reports.html">
+          <span class="nav-icon">📈</span><span class="nav-label" data-ar="التقارير" data-en="Reports">التقارير</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="nav-item" id="logout-btn" style="color:var(--danger-color)">
+          <span class="nav-icon">🚪</span><span class="nav-label" data-ar="تسجيل الخروج" data-en="Logout">تسجيل الخروج</span>
+        </button>
+      </div>
+    </aside>
+
+    <button class="sidebar-toggle" onclick="window.DASHBOARD.toggleSidebar()">◀</button>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-title" id="section-title" data-ar="مؤشرات الأداء التنفيذية" data-en="Executive KPI Dashboard">مؤشرات الأداء التنفيذية</div>
+        <div class="topbar-actions">
+          <div style="font-size:0.78rem;color:var(--text-secondary);background:rgba(46,134,171,0.1);padding:0.35rem 0.875rem;border-radius:99px;border:1px solid rgba(46,134,171,0.2)">
+            📅 <span id="current-date"></span>
+          </div>
+          <button id="lang-toggle" class="btn btn-outline btn-sm lang-toggle">EN</button>
+        </div>
+      </header>
+
+      <div class="page-content">
+
+        <!-- KPIs -->
+        <div id="section-kpis">
+          <div class="page-header">
+            <h2 data-ar="النظرة التنفيذية الشاملة" data-en="Executive Overview">النظرة التنفيذية الشاملة</h2>
+            <p data-ar="نظرة الطائر على أداء الشركة والأقسام - بدون تفاصيل الموظفين" data-en="Bird's-eye view of company performance - no employee details">نظرة الطائر على أداء الشركة والأقسام</p>
+          </div>
+
+          <!-- Executive KPI cards -->
+          <div class="stats-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+            <div class="stat-card" style="border-color:rgba(63,185,80,0.2)">
+              <div class="stat-icon" style="background:rgba(63,185,80,0.15)">✅</div>
+              <div class="stat-value" style="color:var(--success-color)">78%</div>
+              <div class="stat-label" data-ar="معدل الإنجاز الكلي" data-en="Overall Completion">معدل الإنجاز الكلي</div>
+              <div class="stat-change positive">↑ 5% <span data-ar="عن الشهر الماضي" data-en="vs last month">عن الشهر الماضي</span></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background:rgba(46,134,171,0.15)">🏢</div>
+              <div class="stat-value">5</div>
+              <div class="stat-label" data-ar="الأقسام النشطة" data-en="Active Departments">الأقسام النشطة</div>
+              <div class="stat-change positive">↑ <span data-ar="أداء جيد" data-en="Good performance">أداء جيد</span></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background:rgba(227,179,65,0.15)">💰</div>
+              <div class="stat-value">500K</div>
+              <div class="stat-label" data-ar="الميزانية الإجمالية (ر.س)" data-en="Total Budget (SAR)">الميزانية الإجمالية (ر.س)</div>
+              <div class="stat-change negative">↓ 8% <span data-ar="مستخدم" data-en="used">مستخدم</span></div>
+            </div>
+            <div class="stat-card" style="border-color:rgba(248,81,73,0.2)">
+              <div class="stat-icon" style="background:rgba(248,81,73,0.15)">⚠️</div>
+              <div class="stat-value" style="color:var(--warning-color)">2</div>
+              <div class="stat-label" data-ar="تنبيهات حرجة" data-en="Critical Alerts">تنبيهات حرجة</div>
+              <div class="stat-change negative">⚡ <span data-ar="تتطلب قراراً" data-en="require decision">تتطلب قراراً</span></div>
+            </div>
+          </div>
+
+          <!-- Dept comparison & trend charts -->
+          <div class="content-grid content-grid-6040">
+            <div class="glass-card" style="padding:1.5rem">
+              <div class="card-header">
+                <div class="card-title">📈 <span data-ar="اتجاه الأداء - 6 أشهر" data-en="Performance Trend - 6 months">اتجاه الأداء - 6 أشهر</span></div>
+              </div>
+              <div class="chart-container">
+                <canvas id="trend-chart"></canvas>
+              </div>
+            </div>
+            <div class="glass-card" style="padding:1.5rem">
+              <div class="card-header">
+                <div class="card-title">🏢 <span data-ar="أداء الأقسام" data-en="Department Performance">أداء الأقسام</span></div>
+              </div>
+              <div id="dept-bars"></div>
+            </div>
+          </div>
+
+          <!-- ROI chart -->
+          <div class="content-grid content-grid-2" style="margin-top:1.25rem">
+            <div class="glass-card" style="padding:1.5rem">
+              <div class="card-title" style="margin-bottom:1rem">💰 <span data-ar="توزيع الميزانية" data-en="Budget Distribution">توزيع الميزانية</span></div>
+              <div class="chart-container">
+                <canvas id="budget-chart"></canvas>
+              </div>
+            </div>
+            <div class="glass-card" style="padding:1.5rem">
+              <div class="card-title" style="margin-bottom:1rem">📊 <span data-ar="نسبة الإنجاز بالقسم" data-en="Completion by Dept">نسبة الإنجاز بالقسم</span></div>
+              <div class="chart-container">
+                <canvas id="completion-radar"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DEPARTMENTS -->
+        <div id="section-departments" style="display:none">
+          <div class="page-header">
+            <h2 data-ar="صحة الأقسام" data-en="Department Health">صحة الأقسام</h2>
+            <p style="font-size:0.82rem;background:rgba(46,134,171,0.1);padding:0.5rem 1rem;border-radius:var(--radius-sm);display:inline-block;margin-top:0.5rem;color:var(--text-secondary)">
+              🔒 <span data-ar="هذه النظرة هي للأقسام فقط - لا تفاصيل الموظفين المخولة للـ CEO" data-en="This view is department-level only - no individual employee details for CEO">هذه النظرة للأقسام فقط - لا تفاصيل الموظفين</span>
+            </p>
+          </div>
+          <div id="depts-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem"></div>
+          
+          <div class="glass-card" style="padding:1.5rem;margin-top:1.25rem">
+            <div class="card-title" style="margin-bottom:1rem">📈 <span data-ar="معدل نمو الأقسام (آخر 6 أشهر)" data-en="Departments Growth Rate (Last 6 Months)">معدل نمو الأقسام (آخر 6 أشهر)</span></div>
+            <div class="chart-container" style="height:300px">
+              <canvas id="dept-growth-chart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- FINANCIAL -->
+        <div id="section-financial" style="display:none">
+          <div class="page-header">
+            <h2 data-ar="التقارير المالية" data-en="Financial Reports">التقارير المالية</h2>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon" style="background:rgba(63,185,80,0.15)">💵</div>
+              <div class="stat-value" style="font-size:1.5rem">380K</div>
+              <div class="stat-label" data-ar="إجمالي الإنفاق (ر.س)" data-en="Total Spent (SAR)">إجمالي الإنفاق (ر.س)</div>
+              <div class="stat-change positive">76% <span data-ar="من الميزانية" data-en="of budget">من الميزانية</span></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background:rgba(46,134,171,0.15)">📊</div>
+              <div class="stat-value" style="font-size:1.5rem;color:var(--success-color)">2.3x</div>
+              <div class="stat-label" data-ar="العائد على الاستثمار ROI" data-en="Return on Investment">العائد على الاستثمار ROI</div>
+              <div class="stat-change positive">↑ <span data-ar="ممتاز" data-en="Excellent">ممتاز</span></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background:rgba(227,179,65,0.15)">📉</div>
+              <div class="stat-value" style="font-size:1.5rem;color:var(--warning-color)">120K</div>
+              <div class="stat-label" data-ar="الميزانية المتبقية (ر.س)" data-en="Remaining Budget (SAR)">الميزانية المتبقية (ر.س)</div>
+              <div class="stat-change">24% <span data-ar="متاح" data-en="available">متاح</span></div>
+            </div>
+          </div>
+          <div class="content-grid content-grid-2" style="margin-top:1.25rem">
+            <div class="glass-card" style="padding:1.5rem">
+              <div class="card-title" style="margin-bottom:1rem">📈 <span data-ar="تطور الإنفاق الشهري" data-en="Monthly Spending Trend">تطور الإنفاق الشهري</span></div>
+              <div class="chart-container">
+                <canvas id="spending-chart"></canvas>
+              </div>
+            </div>
+            <div class="glass-card" style="padding:1.5rem">
+              <div class="card-title" style="margin-bottom:1rem">📊 <span data-ar="العائد على الاستثمار (ROI) بالأقسام" data-en="ROI by Department">العائد على الاستثمار (ROI) بالأقسام</span></div>
+              <div class="chart-container">
+                <canvas id="roi-chart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ALERTS -->
+        <div id="section-alerts" style="display:none">
+          <div class="page-header">
+            <h2 data-ar="التنبيهات الحرجة" data-en="Critical Alerts">التنبيهات الحرجة</h2>
+          </div>
+          <div class="content-grid content-grid-6040">
+            <div>
+              <div id="critical-alerts"></div>
+            </div>
+            <div class="glass-card" style="padding:1.5rem">
+              <div class="card-title" style="margin-bottom:1rem">📊 <span data-ar="توزيع التنبيهات حسب التصنيف" data-en="Alerts by Category">توزيع التنبيهات حسب التصنيف</span></div>
+              <div class="chart-container">
+                <canvas id="alerts-category-chart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI -->
+        <div id="section-ai" style="display:none">
+          <div class="page-header">
+            <h2 data-ar="التحليل التنفيذي الذكي" data-en="Executive AI Analysis">التحليل التنفيذي الذكي</h2>
+          </div>
+          <div class="content-grid content-grid-6040">
+            <div class="ai-panel">
+              <div class="ai-panel-header">
+                <span class="ai-icon">🤖</span>
+                <div style="flex:1">
+                  <div style="font-weight:700" data-ar="المستشار التنفيذي الذكي" data-en="Executive AI Advisor">المستشار التنفيذي الذكي</div>
+                  <div style="font-size:0.78rem;color:var(--text-secondary)">Gemini 1.5 Flash</div>
+                </div>
+                <button class="btn btn-primary btn-sm" id="exec-ai-btn" onclick="window.AI.runAIAnalysis(getExecData(), document.getElementById('exec-ai-results'), document.getElementById('exec-ai-btn'))">
+                  🤖 <span data-ar="تحليل تنفيذي" data-en="Executive Analysis">تحليل تنفيذي</span>
+                </button>
+              </div>
+              <div class="ai-panel-body">
+                <div id="exec-ai-results">
+                  <div style="text-align:center;padding:2rem;color:var(--text-secondary)">
+                    <div style="font-size:2.5rem;margin-bottom:0.75rem">🦅</div>
+                    <p data-ar="اضغط للحصول على رؤية تنفيذية شاملة" data-en="Click for comprehensive executive insights">اضغط للحصول على رؤية تنفيذية شاملة</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="glass-card" style="padding:1.5rem;margin-bottom:1.25rem">
+                <div class="card-title" style="margin-bottom:1rem">📈 <span data-ar="دقة تنبؤات الذكاء الاصطناعي" data-en="AI Prediction Accuracy History">دقة تنبؤات الذكاء الاصطناعي</span></div>
+                <div class="chart-container">
+                  <canvas id="ai-accuracy-chart"></canvas>
+                </div>
+              </div>
+              <div class="glass-card" style="padding:1.5rem">
+                <div class="card-title" style="margin-bottom:1rem">💰 <span data-ar="القيمة المضافة من الذكاء الاصطناعي" data-en="AI Insights Value (ROI)">القيمة المضافة من الذكاء الاصطناعي</span></div>
+                <div class="chart-container">
+                  <canvas id="ai-roi-chart"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/ai-assistant.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/demo-data.js"></script>
+  <script>
+    const EXEC_DEPT_DATA = window.DEMO.departments;
+
+    function getExecData() {
+      const D = window.DEMO;
+      return {
+        company: D.company.name,
+        departments: EXEC_DEPT_DATA.map(d => ({
+          name: d.name, performance_score: d.score + '%',
+          budget_usage: Math.round(d.spent / d.budget * 100) + '%',
+          team_size: d.members, trend: d.trend
+        })),
+        company_completion: D.performance.completion_rate + '%',
+        total_budget: D.company.monthly_budget.toLocaleString() + ' SAR',
+        total_spent: D.financials.total_spent.toLocaleString() + ' SAR',
+        roi: D.performance.roi + 'x',
+        critical_alerts: D.alerts.filter(a => a.severity === 'high').length,
+        all_alerts: D.alerts
+      };
+    }
+
+    function showSection(name) {
+      ['kpis', 'departments', 'financial', 'alerts', 'ai'].forEach(s => {
+        document.getElementById('section-' + s).style.display = s === name ? '' : 'none';
+      });
+      ['kpis', 'departments', 'financial', 'alerts', 'ai-ceo'].forEach(s => {
+        const el = document.getElementById('nav-' + s);
+        if (el) el.classList.toggle('active', s === (name === 'ai' ? 'ai-ceo' : name));
+      });
+      const titles = {
+        kpis: { ar: 'مؤشرات الأداء التنفيذية', en: 'Executive KPI Dashboard' },
+        departments: { ar: 'صحة الأقسام', en: 'Department Health' },
+        financial: { ar: 'التقارير المالية', en: 'Financial Reports' },
+        alerts: { ar: 'التنبيهات الحرجة', en: 'Critical Alerts' },
+        ai: { ar: 'التحليل التنفيذي الذكي', en: 'Executive AI Analysis' }
+      };
+      const lang = window.currentLang || 'ar';
+      const titleEl = document.getElementById('section-title');
+      if (titleEl && titles[name]) titleEl.textContent = titles[name][lang];
+      if (name === 'financial') initFinancialChart();
+      setTimeout(initCeoExtraCharts, 50);
+    }
+
+    function renderDeptBars() {
+      const container = document.getElementById('dept-bars');
+      if (!container) return;
+      const lang = window.currentLang || 'ar';
+      const colors = ['#3fb950', '#2E86AB', '#e3b341', '#f85149', '#3fb950', '#6f42c1'];
+      container.innerHTML = EXEC_DEPT_DATA.map((d, i) => `
+        <div class="dept-item">
+          <div class="dept-name" style="width:90px;font-size:0.82rem">${lang === 'ar' ? d.name : d.name_en}</div>
+          <div class="dept-bar-wrapper">
+            <div class="dept-bar-fill" style="width:${d.score}%;background:${colors[i] || '#2E86AB'}"></div>
+          </div>
+          <div class="dept-pct" style="color:${d.score < 70 ? 'var(--danger-color)' : 'var(--text-secondary)'}">${d.score}%</div>
+          <div style="font-size:0.7rem;color:${d.trend.startsWith('+') ? 'var(--success-color)' : 'var(--danger-color)'}">${d.trend}</div>
+          ${d.score < 70 ? '<span style="font-size:0.8rem">⚠️</span>' : ''}
+        </div>
+      `).join('');
+    }
+
+    function renderDeptsGrid() {
+      const container = document.getElementById('depts-grid');
+      if (!container) return;
+      const lang = window.currentLang || 'ar';
+      container.innerHTML = EXEC_DEPT_DATA.map(d => {
+        const budgetPct = Math.round(d.spent / d.budget * 100);
+        const scoreColor = d.score >= 80 ? 'var(--success-color)' : d.score >= 60 ? 'var(--warning-color)' : 'var(--danger-color)';
+        return `
+          <div class="glass-card" style="padding:1.5rem">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+              <div>
+                <div style="font-weight:700">${lang === 'ar' ? d.name : d.name_en}</div>
+                <div style="font-size:0.75rem;color:var(--text-muted)">🧑‍💼 ${d.manager}</div>
+              </div>
+              <div style="text-align:center">
+                <div style="font-size:1.5rem;font-weight:900;color:${scoreColor}">${d.score}%</div>
+                <div style="font-size:0.7rem;color:${d.trend.startsWith('+') ? 'var(--success-color)' : 'var(--danger-color)'}">${d.trend}</div>
+              </div>
+            </div>
+            <div class="progress-bar" style="margin-bottom:1rem"><div class="progress-fill" style="width:${d.score}%;background:${scoreColor}"></div></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.5rem;font-size:0.78rem;text-align:center">
+              <div style="background:rgba(255,255,255,0.04);padding:0.35rem;border-radius:4px"><strong>${d.members}</strong><div style="color:var(--text-muted);font-size:0.68rem">${lang === 'ar' ? 'موظف' : 'Team'}</div></div>
+              <div style="background:rgba(255,255,255,0.04);padding:0.35rem;border-radius:4px"><strong>${d.projects}</strong><div style="color:var(--text-muted);font-size:0.68rem">${lang === 'ar' ? 'مشروع' : 'Projects'}</div></div>
+              <div style="background:rgba(255,255,255,0.04);padding:0.35rem;border-radius:4px;color:${budgetPct > 90 ? 'var(--danger-color)' : 'inherit'}"><strong>${budgetPct}%</strong><div style="color:var(--text-muted);font-size:0.68rem">${lang === 'ar' ? 'إنفاق' : 'Budget'}</div></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCriticalAlerts() {
+      const container = document.getElementById('critical-alerts');
+      if (!container) return;
+      const lang = window.currentLang || 'ar';
+      const severityClass = { high: 'alert-high', medium: 'alert-medium', low: 'alert-low' };
+      container.innerHTML = window.DEMO.alerts.map(a => `
+        <div class="alert ${severityClass[a.severity] || 'alert-medium'}" style="flex-direction:column;gap:0.875rem">
+          <div style="display:flex;align-items:center;gap:0.75rem">
+            <span class="alert-icon" style="font-size:1.5rem">${a.icon}</span>
+            <div>
+              <div class="alert-title">${lang === 'ar' ? a.title_ar : a.title_en}</div>
+              <div style="font-size:0.72rem;color:var(--text-muted)">${a.date}</div>
+            </div>
+          </div>
+          <div class="alert-message">${lang === 'ar' ? a.msg_ar : a.msg_en}</div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="font-size:0.82rem;color:var(--accent-color)">💡 ${lang === 'ar' ? a.action_ar : a.action_en}</div>
+            <button class="btn btn-outline btn-sm">${lang === 'ar' ? 'اتخاذ إجراء' : 'Take Action'}</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function initCharts() {
+      const lang = window.currentLang || 'ar', D = window.DEMO;
+      const months = lang === 'ar' ? D.kpi_history.months_ar : D.kpi_history.months_en;
+
+      window.CHARTS.createLineChart('trend-chart', months, [
+        { label: lang === 'ar' ? 'إنجاز الشركة' : 'Company Completion', borderColor: '#2E86AB', data: D.kpi_history.completion },
+        { label: lang === 'ar' ? 'المستهدف' : 'Target', borderColor: '#3fb950', data: D.kpi_history.target, borderDash: [5, 5] },
+        { label: lang === 'ar' ? 'التسليم في الوقت' : 'On-time', borderColor: '#e3b341', data: D.kpi_history.on_time, borderDash: [3, 3] }
+      ]);
+
+      const deptNames = EXEC_DEPT_DATA.map(d => lang === 'ar' ? d.name : d.name_en);
+      window.CHARTS.createDoughnutChart('budget-chart', deptNames,
+        EXEC_DEPT_DATA.map(d => d.budget),
+        ['#2E86AB', '#28A745', '#e3b341', '#f85149', '#3fb950', '#6f42c1']
+      );
+
+      window.CHARTS.createRadarChart('completion-radar', deptNames, [{
+        label: lang === 'ar' ? 'نسبة الإنجاز' : 'Completion %',
+        borderColor: '#2E86AB',
+        data: D.kpi_history.dept_scores
+      }]);
+    }
+
+    function initFinancialChart() {
+      const lang = window.currentLang || 'ar';
+      const months = lang === 'ar'
+        ? ['أكتوبر', 'نوفمبر', 'ديسمبر', 'يناير', 'فبراير', 'مارس']
+        : ['Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'];
+      window.CHARTS.createBarChart('spending-chart', months, [{
+        label: lang === 'ar' ? 'الإنفاق الشهري (ر.س)' : 'Monthly Spend (SAR)',
+        data: [55000, 62000, 58000, 71000, 68000, 75000],
+        backgroundColor: 'rgba(46,134,171,0.7)'
+      }, {
+        label: lang === 'ar' ? 'الميزانية المخططة' : 'Planned Budget',
+        data: [70000, 70000, 70000, 80000, 80000, 80000],
+        backgroundColor: 'rgba(40,167,69,0.3)'
+      }]);
+    }
+    
+    function initCeoExtraCharts() {
+      const lang = window.currentLang || 'ar';
+      const months = lang === 'ar' ? ['أكتوبر', 'نوفمبر', 'ديسمبر', 'يناير', 'فبراير', 'مارس'] : ['Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'];
+      const deptNames = EXEC_DEPT_DATA.map(d => lang === 'ar' ? d.name : d.name_en);
+
+      if(document.getElementById('dept-growth-chart')) {
+        window.CHARTS.createLineChart('dept-growth-chart', months, [
+          {label: deptNames[0] || 'Dept 1', data: [5, 8, 12, 10, 15, 18], borderColor: '#2E86AB'},
+          {label: deptNames[1] || 'Dept 2', data: [2, 4, 3, 6, 8, 11], borderColor: '#3fb950'},
+          {label: deptNames[2] || 'Dept 3', data: [10, 9, 11, 14, 13, 16], borderColor: '#e3b341'}
+        ]);
+      }
+      
+      if(document.getElementById('roi-chart')) {
+        window.CHARTS.createBarChart('roi-chart', deptNames, [{
+          label: lang === 'ar' ? 'العائد على الاستثمار (ROI)' : 'Return on Investment (ROI)',
+          data: EXEC_DEPT_DATA.map(d => (Math.random() * (3.5 - 1.2) + 1.2).toFixed(1)),
+          backgroundColor: 'rgba(227,179,65,0.7)'
+        }]);
+      }
+
+      if(document.getElementById('alerts-category-chart')) {
+        window.CHARTS.createDoughnutChart('alerts-category-chart', 
+          lang === 'ar' ? ['مالية', 'عمليات', 'موارد بشرية', 'تقنية'] : ['Financial', 'Ops', 'HR', 'Tech'],
+          [4, 6, 2, 3],
+          ['#f85149', '#e3b341', '#3fb950', '#2E86AB']
+        );
+      }
+
+      if(document.getElementById('ai-accuracy-chart')) {
+        window.CHARTS.createLineChart('ai-accuracy-chart', months, [
+          {label: lang === 'ar' ? 'دقة التنبؤ %' : 'Prediction Accuracy %', data: [82, 85, 84, 88, 91, 94], borderColor: '#6f42c1'}
+        ]);
+      }
+      
+      if(document.getElementById('ai-roi-chart')) {
+        window.CHARTS.createBarChart('ai-roi-chart', months, [{
+          label: lang === 'ar' ? 'توفير التكاليف (ر.س)' : 'Cost Savings (SAR)',
+          data: [12000, 15000, 14500, 18000, 22000, 25000],
+          backgroundColor: 'rgba(63,185,80,0.7)'
+        }]);
+      }
+    }
+
+    async function init() {
+      const profile = await window.AUTH.checkPageAccess('ceo');
+      if (!profile) return;
+      await window.DASHBOARD.initializeApp();
+      window.DASHBOARD.renderSidebarUser(profile);
+      window.DASHBOARD.initSidebar();
+
+      // Date
+      const D = window.DEMO;
+      // Update KPI stat cards with real data
+      document.querySelector('[id="section-kpis"] .stats-grid .stat-card:nth-child(1) .stat-value').textContent = D.performance.completion_rate + '%';
+      document.querySelector('[id="section-kpis"] .stats-grid .stat-card:nth-child(2) .stat-value').textContent = D.departments.length;
+      document.querySelector('[id="section-kpis"] .stats-grid .stat-card:nth-child(3) .stat-value').textContent = (D.company.monthly_budget / 1000).toFixed(0) + 'K';
+      document.querySelector('[id="section-kpis"] .stats-grid .stat-card:nth-child(4) .stat-value').textContent = D.alerts.filter(a => a.severity === 'high').length;
+      document.getElementById('current-date').textContent = new Date().toLocaleDateString(window.currentLang === 'ar' ? 'ar-SA' : 'en-US', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+
+      renderDeptBars();
+      renderDeptsGrid();
+      renderCriticalAlerts();
+      setTimeout(initCharts, 100);
+
+      setTimeout(() => {
+        window.AI.runAIAnalysis(getExecData(), document.getElementById('exec-ai-results'), null);
+      }, 2000);
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>

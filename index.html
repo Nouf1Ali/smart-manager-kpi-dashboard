@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل الدخول - لوحة تحكم المدير الذكية</title>
+  <meta name="description" content="نظام إدارة ذكي شامل للمديرين مع مساعد الذكاء الاصطناعي">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+  <div class="bg-mesh"></div>
+
+  <!-- Floating particles -->
+  <div style="position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden">
+    <div style="position:absolute;width:2px;height:2px;border-radius:50%;background:rgba(46,134,171,0.6);top:20%;left:15%;animation:floatOrb 6s ease-in-out infinite;box-shadow:0 0 6px rgba(46,134,171,0.8)"></div>
+    <div style="position:absolute;width:3px;height:3px;border-radius:50%;background:rgba(40,167,69,0.5);top:60%;left:80%;animation:floatOrb 10s ease-in-out infinite reverse;box-shadow:0 0 8px rgba(40,167,69,0.7)"></div>
+    <div style="position:absolute;width:2px;height:2px;border-radius:50%;background:rgba(227,179,65,0.5);top:40%;left:50%;animation:floatOrb 8s ease-in-out infinite 2s"></div>
+  </div>
+
+  <div class="login-page" style="position:relative;z-index:1">
+    <div class="login-card">
+
+      <!-- Logo -->
+      <div class="login-logo">
+        <div class="login-logo-icon">🧠</div>
+        <h1 data-ar="لوحة تحكم المدير الذكية" data-en="Smart Manager Dashboard">لوحة تحكم المدير الذكية</h1>
+        <p data-ar="أدر فريقك بذكاء، تنبأ بالمشكلات قبل وقوعها" data-en="Manage your team smartly, predict problems before they occur">أدر فريقك بذكاء، تنبأ بالمشكلات قبل وقوعها</p>
+      </div>
+
+      <!-- Error Message -->
+      <div class="login-error" id="login-error">
+        <span>⚠️</span>
+        <span id="login-error-msg">خطأ في تسجيل الدخول</span>
+      </div>
+
+      <!-- Login form -->
+      <form id="login-form" autocomplete="on">
+        <div class="form-group">
+          <label class="form-label" for="email" data-ar="البريد الإلكتروني" data-en="Email Address">البريد الإلكتروني</label>
+          <input type="email" id="email" name="email" class="input" placeholder="your@email.com" required autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="password" data-ar="كلمة المرور" data-en="Password">كلمة المرور</label>
+          <input type="password" id="password" name="password" class="input" placeholder="••••••••" required autocomplete="current-password">
+        </div>
+        <button type="submit" id="login-btn" class="btn btn-primary btn-lg" style="width:100%;justify-content:center">
+          <span data-ar="تسجيل الدخول" data-en="Sign In">تسجيل الدخول</span>
+        </button>
+      </form>
+
+      <!-- Demo accounts divider -->
+      <div class="login-divider">
+        <span data-ar="أو جرب حسابات تجريبية" data-en="Or try demo accounts">أو جرب حسابات تجريبية</span>
+      </div>
+
+      <!-- Demo accounts -->
+      <div class="demo-accounts">
+        <button class="demo-account" onclick="loginDemo('admin@company.com')">
+          <div class="demo-account-icon" style="background:rgba(248,81,73,0.15)">⚙️</div>
+          <div class="demo-account-info">
+            <div class="demo-account-role" data-ar="مدير النظام (Admin)" data-en="System Admin">مدير النظام (Admin)</div>
+            <div class="demo-account-email">admin@company.com</div>
+          </div>
+          <span class="demo-account-arrow">←</span>
+        </button>
+        <button class="demo-account" onclick="loginDemo('ceo@company.com')">
+          <div class="demo-account-icon" style="background:rgba(46,134,171,0.15)">🦅</div>
+          <div class="demo-account-info">
+            <div class="demo-account-role" data-ar="المدير التنفيذي (CEO)" data-en="Executive CEO">المدير التنفيذي (CEO)</div>
+            <div class="demo-account-email">ceo@company.com</div>
+          </div>
+          <span class="demo-account-arrow">←</span>
+        </button>
+        <button class="demo-account" onclick="loginDemo('manager@company.com')">
+          <div class="demo-account-icon" style="background:rgba(227,179,65,0.15)">👔</div>
+          <div class="demo-account-info">
+            <div class="demo-account-role" data-ar="مدير القسم" data-en="Department Manager">مدير القسم</div>
+            <div class="demo-account-email">manager@company.com</div>
+          </div>
+          <span class="demo-account-arrow">←</span>
+        </button>
+        <button class="demo-account" onclick="loginDemo('employee@company.com')">
+          <div class="demo-account-icon" style="background:rgba(63,185,80,0.15)">👤</div>
+          <div class="demo-account-info">
+            <div class="demo-account-role" data-ar="موظف" data-en="Employee">موظف</div>
+            <div class="demo-account-email">employee@company.com</div>
+          </div>
+          <span class="demo-account-arrow">←</span>
+        </button>
+      </div>
+
+      <!-- Lang toggle -->
+      <div style="text-align:center;margin-top:1.5rem">
+        <button id="lang-toggle" class="btn btn-outline btn-sm lang-toggle" onclick="window.DASHBOARD.toggleLanguage()">EN</button>
+        <span style="color:var(--text-muted);font-size:0.75rem;margin-right:0.75rem;margin-left:0.75rem">•</span>
+        <span style="font-size:0.75rem;color:var(--text-muted)">كلمة المرور التجريبية: <code style="color:var(--secondary-color)">demo1234</code></span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Supabase SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script>
+    // Initialize
+    window.DASHBOARD.initializeApp();
+
+    // Login form handler
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('login-btn');
+      const errorEl = document.getElementById('login-error');
+      const errorMsg = document.getElementById('login-error-msg');
+
+      btn.disabled = true;
+      btn.innerHTML = `<div class="spinner spinner-sm"></div> جاري التحقق...`;
+      errorEl.classList.remove('show');
+
+      try {
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        const profile = await window.AUTH.loginUser(email, password);
+        btn.innerHTML = '✓ جاري التحويل...';
+        setTimeout(() => {
+          window.location.href = window.AUTH.getRouteForProfile(profile);
+        }, 600);
+      } catch (err) {
+        errorEl.classList.add('show');
+        errorMsg.textContent = err.message;
+        btn.disabled = false;
+        btn.innerHTML = `<span data-ar="تسجيل الدخول" data-en="Sign In">تسجيل الدخول</span>`;
+      }
+    });
+
+    // Demo login
+    async function loginDemo(email) {
+      document.getElementById('email').value = email;
+      document.getElementById('password').value = 'demo1234';
+      document.getElementById('login-form').requestSubmit();
+    }
+
+    // Check if already logged in
+    (async function() {
+      const profile = await window.AUTH.getCurrentProfile();
+      if (profile) window.location.href = window.AUTH.getRouteForProfile(profile);
+    })();
+  </script>
+</body>
+</html>

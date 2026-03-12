@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة الإدارة - Admin</title>
+  <meta name="description" content="إدارة النظام، المستخدمين، الأقسام، وتخصيص الشركة">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="bg-mesh"></div>
+  <div class="app-shell" id="app-shell">
+
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">⚙️</div>
+        <div class="logo-text">
+          <h1 data-company-name>شركة المستقبل</h1>
+          <span data-ar="لوحة الإدارة" data-en="Admin Panel">لوحة الإدارة</span>
+        </div>
+      </div>
+      <div class="sidebar-user">
+        <div class="user-avatar" id="sidebar-avatar">م</div>
+        <div class="user-info">
+          <div class="user-name" id="sidebar-name">Admin</div>
+          <div class="user-role" style="color:var(--danger-color)" data-ar="مدير النظام" data-en="System Admin">مدير النظام</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section-title" data-ar="الإدارة" data-en="Management">الإدارة</div>
+        <a id="nav-users" class="nav-item active" onclick="showSection('users')">
+          <span class="nav-icon">👥</span><span class="nav-label" data-ar="إدارة المستخدمين" data-en="User Management">إدارة المستخدمين</span>
+        </a>
+        <a id="nav-depts" class="nav-item" onclick="showSection('depts')">
+          <span class="nav-icon">🏢</span><span class="nav-label" data-ar="إدارة الأقسام" data-en="Departments">إدارة الأقسام</span>
+        </a>
+        <div class="nav-section-title" data-ar="التخصيص" data-en="Customization">التخصيص</div>
+        <a id="nav-settings" class="nav-item" onclick="showSection('settings')">
+          <span class="nav-icon">🎨</span><span class="nav-label" data-ar="تخصيص الشركة" data-en="Company Customization">تخصيص الشركة</span>
+        </a>
+        <a id="nav-features" class="nav-item" onclick="showSection('features')">
+          <span class="nav-icon">⚡</span><span class="nav-label" data-ar="إدارة الميزات" data-en="Feature Management">إدارة الميزات</span>
+        </a>
+        <a id="nav-badges-cfg" class="nav-item" onclick="showSection('badges-cfg')">
+          <span class="nav-icon">🏆</span><span class="nav-label" data-ar="تخصيص الشارات" data-en="Badge Configuration">تخصيص الشارات</span>
+        </a>
+        <div class="nav-section-title" data-ar="النظام" data-en="System">النظام</div>
+        <a id="nav-db" class="nav-item" onclick="showSection('db')">
+          <span class="nav-icon">🗃️</span><span class="nav-label" data-ar="إعداد قاعدة البيانات" data-en="Database Setup">إعداد قاعدة البيانات</span>
+        </a>
+        <a class="nav-item" href="manager.html">
+          <span class="nav-icon">🔙</span><span class="nav-label" data-ar="الرجوع للوحة المدير" data-en="Back to Manager">الرجوع للوحة المدير</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="nav-item" id="logout-btn" style="color:var(--danger-color)">
+          <span class="nav-icon">🚪</span><span class="nav-label" data-ar="تسجيل الخروج" data-en="Logout">تسجيل الخروج</span>
+        </button>
+      </div>
+    </aside>
+
+    <button class="sidebar-toggle" onclick="window.DASHBOARD.toggleSidebar()">◀</button>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-title" id="section-title">إدارة المستخدمين</div>
+        <div class="topbar-actions">
+          <button id="lang-toggle" class="btn btn-outline btn-sm lang-toggle">EN</button>
+        </div>
+      </header>
+
+      <div class="page-content">
+
+        <!-- USERS -->
+        <div id="section-users">
+          <div class="page-header">
+            <h2 data-ar="إدارة المستخدمين" data-en="User Management">إدارة المستخدمين</h2>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem;margin-bottom:1.5rem">
+            <div class="admin-stat"><div class="admin-stat-value" id="au-total">6</div><div class="admin-stat-label" data-ar="إجمالي المستخدمين" data-en="Total Users">إجمالي المستخدمين</div></div>
+            <div class="admin-stat"><div class="admin-stat-value" id="au-active">5</div><div class="admin-stat-label" data-ar="نشطون" data-en="Active">نشطون</div></div>
+            <div class="admin-stat"><div class="admin-stat-value" id="au-managers">2</div><div class="admin-stat-label" data-ar="مديرون" data-en="Managers">مديرون</div></div>
+            <div class="admin-stat"><div class="admin-stat-value" id="au-admins" style="color:var(--danger-color)">1</div><div class="admin-stat-label" data-ar="Admins" data-en="Admins">Admins</div></div>
+          </div>
+          <div class="content-grid content-grid-6040">
+            <div class="glass-card" style="padding:1.5rem">
+              <div class="card-header" style="margin-bottom:1.25rem">
+                <div class="card-title" data-ar="قائمة المستخدمين" data-en="Users List">قائمة المستخدمين</div>
+                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                  <input type="text" id="users-search" class="input" style="width:220px;" placeholder="🔍 بحث عن مستخدم..." oninput="searchUsers(this.value)">
+                  <button class="btn btn-primary btn-sm" onclick="addNewUser()">+ <span data-ar="مستخدم جديد" data-en="New User">مستخدم جديد</span></button>
+                </div>
+              </div>
+              <div class="table-wrapper">
+                <table>
+                  <thead>
+                    <tr>
+                      <th data-ar="المستخدم" data-en="User">المستخدم</th>
+                      <th data-ar="الدور" data-en="Role">الدور</th>
+                      <th data-ar="القسم" data-en="Dept">القسم</th>
+                      <th data-ar="الحالة" data-en="Status">الحالة</th>
+                      <th data-ar="إجراءات" data-en="Actions">إجراءات</th>
+                    </tr>
+                  </thead>
+                  <tbody id="users-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+            
+            <div class="glass-card" style="padding:1.5rem">
+              <div class="card-title" style="margin-bottom:1rem">📊 <span data-ar="توزيع أدوار النظام" data-en="System Roles Distribution">توزيع أدوار النظام</span></div>
+              <div class="chart-container">
+                <canvas id="users-role-chart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DEPARTMENTS -->
+        <div id="section-depts" style="display:none">
+          <div class="page-header">
+            <h2 data-ar="إدارة الأقسام" data-en="Department Management">إدارة الأقسام</h2>
+          </div>
+          <div class="content-grid content-grid-6040">
+            <div class="glass-card" style="padding:1.5rem">
+              <div class="card-header" style="margin-bottom:1.25rem">
+                <div class="card-title" data-ar="الأقسام" data-en="Departments">الأقسام</div>
+                <button class="btn btn-primary btn-sm" onclick="addNewDepartment()">+ <span data-ar="قسم جديد" data-en="New Department">قسم جديد</span></button>
+              </div>
+              <div class="table-wrapper">
+                <table>
+                  <thead>
+                    <tr>
+                      <th data-ar="اسم القسم" data-en="Name">اسم القسم</th>
+                      <th data-ar="المدير" data-en="Manager">المدير</th>
+                      <th data-ar="الأعضاء" data-en="Members">الأعضاء</th>
+                      <th data-ar="الميزانية" data-en="Budget">الميزانية</th>
+                      <th data-ar="إجراءات" data-en="Actions">إجراءات</th>
+                    </tr>
+                  </thead>
+                  <tbody id="depts-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+            
+            <div class="glass-card" style="padding:1.5rem">
+              <div class="card-title" style="margin-bottom:1rem">💰 <span data-ar="توزيع ميزانية الأقسام" data-en="Departments Budget Distribution">توزيع ميزانية الأقسام</span></div>
+              <div class="chart-container">
+                <canvas id="depts-budget-chart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SETTINGS -->
+        <div id="section-settings" style="display:none">
+          <div class="page-header">
+            <h2 data-ar="تخصيص الشركة (White-Label)" data-en="Company Customization (White-Label)">تخصيص الشركة (White-Label)</h2>
+          </div>
+          <div class="settings-container">
+            <!-- Company info -->
+            <div class="glass-card" style="padding:1.5rem;margin-bottom:1.25rem">
+              <div class="settings-section-title">🏢 <span data-ar="معلومات الشركة" data-en="Company Info">معلومات الشركة</span></div>
+              <div class="content-grid content-grid-2">
+                <div class="form-group">
+                  <label class="form-label" data-ar="الاسم (عربي)" data-en="Name (Arabic)">الاسم (عربي)</label>
+                  <input type="text" id="co-name-ar" class="input" value="شركة المستقبل">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" data-ar="الاسم (English)" data-en="Name (English)">الاسم (English)</label>
+                  <input type="text" id="co-name-en" class="input" value="Future Company">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" data-ar="شعار الشركة" data-en="Company Logo">شعار الشركة</label>
+                <div class="logo-upload" onclick="document.getElementById('logo-file').click()">
+                  <div class="logo-upload-icon">📤</div>
+                  <p data-ar="انقر لرفع الشعار" data-en="Click to upload logo">انقر لرفع الشعار</p>
+                  <small>PNG, SVG, JPG — max 2MB</small>
+                  <input type="file" id="logo-file" accept="image/*" style="display:none" onchange="handleLogoUpload(this)">
+                </div>
+              </div>
+            </div>
+
+            <!-- Colors -->
+            <div class="glass-card" style="padding:1.5rem;margin-bottom:1.25rem">
+              <div class="settings-section-title">🎨 <span data-ar="الألوان" data-en="Colors">الألوان</span></div>
+              <div class="color-row" onclick="document.getElementById('color-primary').click()">
+                <div class="color-preview" id="preview-primary" style="background:#1E3A5F"></div>
+                <div class="color-label" data-ar="اللون الرئيسي" data-en="Primary Color">اللون الرئيسي</div>
+                <div class="color-value" id="val-primary">#1E3A5F</div>
+                <input type="color" id="color-primary" value="#1E3A5F" onchange="applyColor('primary', this.value)">
+              </div>
+              <div class="color-row" onclick="document.getElementById('color-secondary').click()">
+                <div class="color-preview" id="preview-secondary" style="background:#2E86AB"></div>
+                <div class="color-label" data-ar="اللون الثانوي" data-en="Secondary Color">اللون الثانوي</div>
+                <div class="color-value" id="val-secondary">#2E86AB</div>
+                <input type="color" id="color-secondary" value="#2E86AB" onchange="applyColor('secondary', this.value)">
+              </div>
+              <div class="color-row" onclick="document.getElementById('color-accent').click()">
+                <div class="color-preview" id="preview-accent" style="background:#28A745"></div>
+                <div class="color-label" data-ar="لون التمييز" data-en="Accent Color">لون التمييز</div>
+                <div class="color-value" id="val-accent">#28A745</div>
+                <input type="color" id="color-accent" value="#28A745" onchange="applyColor('accent', this.value)">
+              </div>
+            </div>
+
+            <!-- Regional settings -->
+            <div class="glass-card" style="padding:1.5rem;margin-bottom:1.25rem">
+              <div class="settings-section-title">🌍 <span data-ar="الإقليمية" data-en="Regional Settings">الإقليمية</span></div>
+              <div class="content-grid content-grid-3">
+                <div class="form-group">
+                  <label class="form-label" data-ar="اللغة الافتراضية" data-en="Default Language">اللغة الافتراضية</label>
+                  <select id="co-lang" class="select">
+                    <option value="ar">العربية - Arabic</option>
+                    <option value="en">English</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" data-ar="العملة" data-en="Currency">العملة</label>
+                  <select id="co-currency" class="select">
+                    <option value="SAR">SAR - ريال سعودي</option>
+                    <option value="AED">AED - درهم إماراتي</option>
+                    <option value="USD">USD - دولار أمريكي</option>
+                    <option value="EUR">EUR - يورو</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" data-ar="المنطقة الزمنية" data-en="Timezone">المنطقة الزمنية</label>
+                  <select id="co-tz" class="select">
+                    <option value="Asia/Riyadh">Asia/Riyadh</option>
+                    <option value="Asia/Dubai">Asia/Dubai</option>
+                    <option value="UTC">UTC</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Role labels -->
+            <div class="glass-card" style="padding:1.5rem;margin-bottom:1.25rem">
+              <div class="settings-section-title">📝 <span data-ar="مسميات الأدوار" data-en="Role Labels">مسميات الأدوار</span></div>
+              <div class="role-editor">
+                <div class="role-key">employee</div>
+                <input type="text" class="input" id="role-employee-ar" value="موظف" placeholder="عربي">
+                <input type="text" class="input" id="role-employee-en" value="Employee" placeholder="English">
+              </div>
+              <div class="role-editor">
+                <div class="role-key">dept_manager</div>
+                <input type="text" class="input" id="role-manager-ar" value="مدير قسم" placeholder="عربي">
+                <input type="text" class="input" id="role-manager-en" value="Dept Manager" placeholder="English">
+              </div>
+              <div class="role-editor">
+                <div class="role-key">ceo</div>
+                <input type="text" class="input" id="role-ceo-ar" value="المدير التنفيذي" placeholder="عربي">
+                <input type="text" class="input" id="role-ceo-en" value="CEO" placeholder="English">
+              </div>
+            </div>
+
+            <!-- Customization Settings Stats -->
+            <div class="glass-card" style="padding:1.5rem;margin-bottom:1.25rem">
+              <div class="settings-section-title">📊 <span data-ar="إحصائيات استخدام التخصيص" data-en="Customization Usage Stats">إحصائيات استخدام التخصيص</span></div>
+              <div class="chart-container" style="height:250px">
+                <canvas id="customization-stats-chart"></canvas>
+              </div>
+            </div>
+
+            <button class="btn btn-success btn-lg" onclick="saveSettings()">
+              💾 <span data-ar="حفظ جميع الإعدادات" data-en="Save All Settings">حفظ جميع الإعدادات</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- FEATURES -->
+        <div id="section-features" style="display:none">
+          <div class="page-header">
+            <h2 data-ar="إدارة الميزات" data-en="Feature Management">إدارة الميزات</h2>
+          </div>
+          <div class="glass-card" style="padding:1.5rem;max-width:600px">
+            <div class="feature-toggle">
+              <div class="feature-toggle-left">
+                <div class="feature-icon">🤖</div>
+                <div><div class="feature-name" data-ar="المساعد الذكي AI" data-en="AI Assistant">المساعد الذكي AI</div><div class="feature-desc" data-ar="Gemini 1.5 Flash" data-en="Gemini 1.5 Flash">Gemini 1.5 Flash</div></div>
+              </div>
+              <label class="toggle-switch"><input type="checkbox" id="feat-ai" checked><span class="toggle-slider"></span></label>
+            </div>
+            <div class="feature-toggle">
+              <div class="feature-toggle-left">
+                <div class="feature-icon">🏆</div>
+                <div><div class="feature-name" data-ar="نظام التحفيز (Gamification)" data-en="Gamification System">نظام التحفيز</div><div class="feature-desc" data-ar="الشارات ولوحة الشرف" data-en="Badges & Leaderboard">الشارات ولوحة الشرف</div></div>
+              </div>
+              <label class="toggle-switch"><input type="checkbox" id="feat-gamification" checked><span class="toggle-slider"></span></label>
+            </div>
+            <div class="feature-toggle">
+              <div class="feature-toggle-left">
+                <div class="feature-icon">💰</div>
+                <div><div class="feature-name" data-ar="التقارير المالية" data-en="Financial Reports">التقارير المالية</div><div class="feature-desc" data-ar="الميزانية وROI" data-en="Budget & ROI">الميزانية وROI</div></div>
+              </div>
+              <label class="toggle-switch"><input type="checkbox" id="feat-financial" checked><span class="toggle-slider"></span></label>
+            </div>
+            <div class="feature-toggle">
+              <div class="feature-toggle-left">
+                <div class="feature-icon">🎓</div>
+                <div><div class="feature-name" data-ar="خطط التطوير IDP" data-en="IDP Plans">خطط التطوير IDP</div><div class="feature-desc" data-ar="تطوير المهارات الفردية" data-en="Individual skill development">تطوير المهارات الفردية</div></div>
+              </div>
+              <label class="toggle-switch"><input type="checkbox" id="feat-idp" checked><span class="toggle-slider"></span></label>
+            </div>
+            <div class="feature-toggle">
+              <div class="feature-toggle-left">
+                <div class="feature-icon">🔔</div>
+                <div><div class="feature-name" data-ar="الإشعارات الفورية" data-en="Real-time Notifications">الإشعارات الفورية</div></div>
+              </div>
+              <label class="toggle-switch"><input type="checkbox" id="feat-notifications" checked><span class="toggle-slider"></span></label>
+            </div>
+            <div style="margin-top:1.5rem">
+              <button class="btn btn-success" onclick="saveFeatures()">💾 <span data-ar="حفظ الميزات" data-en="Save Features">حفظ الميزات</span></button>
+            </div>
+          </div>
+          
+          <div class="glass-card" style="padding:1.5rem;margin-top:1.5rem;max-width:600px">
+            <div class="card-title" style="margin-bottom:1rem">📈 <span data-ar="معدل استخدام الميزات" data-en="Feature Adoption Rate">معدل استخدام الميزات</span></div>
+            <div class="chart-container" style="height:300px">
+              <canvas id="feature-adoption-chart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- BADGES CFG -->
+        <div id="section-badges-cfg" style="display:none">
+          <div class="page-header">
+            <h2 data-ar="تخصيص الشارات" data-en="Badge Configuration">تخصيص الشارات</h2>
+          </div>
+          <div class="content-grid content-grid-6040">
+            <div class="glass-card" style="padding:1.5rem">
+              <div id="badge-config-list"></div>
+              <button class="btn btn-outline" onclick="window.DASHBOARD.showToast(window.currentLang === 'ar' ? 'قريباً: إضافة شارات مخصصة' : 'Coming soon: Custom badges', 'info')">
+                ➕ <span data-ar="إضافة شارة مخصصة" data-en="Add Custom Badge">إضافة شارة مخصصة</span>
+              </button>
+            </div>
+            <div class="glass-card" style="padding:1.5rem">
+              <div class="card-title" style="margin-bottom:1rem">🏆 <span data-ar="الشارات الممنوحة مع مرور الوقت" data-en="Badges Awarded Over Time">الشارات الممنوحة مع مرور الوقت</span></div>
+              <div class="chart-container" style="height:300px">
+                <canvas id="badges-awarded-chart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DB SETUP -->
+        <div id="section-db" style="display:none">
+          <div class="page-header">
+            <h2 data-ar="إعداد قاعدة البيانات Supabase" data-en="Supabase Database Setup">إعداد قاعدة البيانات Supabase</h2>
+            <p data-ar="قم بتشغيل هذا SQL في Supabase SQL Editor لإعداد الجداول" data-en="Run this SQL in Supabase SQL Editor to setup tables">قم بتشغيل هذا SQL في Supabase SQL Editor لإعداد الجداول</p>
+          </div>
+          <div class="alert alert-info" style="margin-bottom:1.25rem">
+            <span class="alert-icon">ℹ️</span>
+            <div>
+              <div class="alert-title" data-ar="خطوات إعداد Supabase" data-en="Supabase Setup Steps">خطوات إعداد Supabase</div>
+              <div class="alert-message">
+                1. <a href="https://supabase.com" target="_blank" style="color:var(--secondary-color)">supabase.com</a> → New Project<br>
+                2. Settings → API → Copy URL & anon key<br>
+                3. <span data-ar="افتح" data-en="Open">افتح</span> <code style="color:var(--secondary-color)">js/supabase-config.js</code> <span data-ar="وأضف قيمك" data-en="and add your values">وأضف قيمك</span><br>
+                4. SQL Editor → <span data-ar="الصق SQL أدناه" data-en="Paste SQL below">الصق SQL أدناه</span>
+              </div>
+            </div>
+          </div>
+          <div class="content-grid content-grid-6040">
+            <div class="glass-card" style="padding:1.5rem">
+              <div style="display:flex;justify-content:space-between;margin-bottom:0.875rem">
+                <div class="card-title" data-ar="SQL Schema" data-en="SQL Schema">SQL Schema</div>
+                <button class="btn btn-outline btn-sm" onclick="copySQLSchema()">📋 <span data-ar="نسخ" data-en="Copy">نسخ</span></button>
+              </div>
+              <div class="sql-preview" id="sql-schema" style="height:350px"></div>
+            </div>
+            
+            <div class="glass-card" style="padding:1.5rem">
+              <div class="card-title" style="margin-bottom:1rem">🔌 <span data-ar="صحة الخادم والذواكر" data-en="Server & Memory Health">صحة الخادم والذواكر</span></div>
+              <div class="chart-container" style="height:300px">
+                <canvas id="system-health-chart"></canvas>
+              </div>
+            </div>
+          </div>
+          
+          <div class="content-grid content-grid-2" style="margin-top:1.25rem">
+            <div class="glass-card" style="padding:1.5rem">
+              <div class="card-title" style="margin-bottom:1rem">🗄️ <span data-ar="نمو مساحة التخزين (قاعدة البيانات)" data-en="Storage Growth (Database)">نمو مساحة التخزين (قاعدة البيانات)</span></div>
+              <div class="chart-container" style="height:280px">
+                <canvas id="db-storage-chart"></canvas>
+              </div>
+            </div>
+            <div class="glass-card" style="padding:1.5rem">
+              <div class="card-title" style="margin-bottom:1rem">⚡ <span data-ar="معدل استجابة قاعدة البيانات (ms)" data-en="DB Response Time (ms)">معدل استجابة قاعدة البيانات (ms)</span></div>
+              <div class="chart-container" style="height:280px">
+                <canvas id="db-latency-chart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- User Modal -->
+  <div class="modal-overlay" id="user-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title" data-ar="تعديل المستخدم" data-en="Edit User">تعديل المستخدم</div>
+        <button class="modal-close" onclick="window.DASHBOARD.closeModal('user-modal')">×</button>
+      </div>
+      <input type="hidden" id="modal-user-id">
+      <div class="form-group">
+        <label class="form-label" data-ar="الاسم الكامل" data-en="Full Name">الاسم الكامل</label>
+        <input type="text" id="modal-user-name" class="input">
+      </div>
+      <div class="form-group">
+        <label class="form-label" data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</label>
+        <input type="email" id="modal-user-email" class="input">
+      </div>
+      <div class="content-grid content-grid-2">
+        <div class="form-group">
+          <label class="form-label" data-ar="الدور" data-en="Role">الدور</label>
+          <select id="modal-user-role" class="select">
+            <option value="employee">Employee</option>
+            <option value="dept_manager">Dept Manager</option>
+            <option value="ceo">CEO</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-ar="القسم" data-en="Department">القسم</label>
+          <input type="text" id="modal-user-dept" class="input">
+        </div>
+      </div>
+      <div class="feature-toggle" style="margin-bottom:1.25rem">
+        <div class="feature-toggle-left">
+          <div class="feature-icon">⚙️</div>
+          <div><div class="feature-name" data-ar="صلاحية Admin" data-en="Admin Access">صلاحية Admin</div></div>
+        </div>
+        <label class="toggle-switch"><input type="checkbox" id="modal-user-admin"><span class="toggle-slider"></span></label>
+      </div>
+      <div style="display:flex;gap:0.75rem;justify-content:flex-end">
+        <button class="btn btn-outline" onclick="window.DASHBOARD.closeModal('user-modal')" data-ar="إلغاء" data-en="Cancel">إلغاء</button>
+        <button class="btn btn-primary" onclick="saveUser()" data-ar="حفظ" data-en="Save">حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/demo-data.js"></script>
+  <script>
+    const SQL_SCHEMA = `-- Smart Manager Dashboard - Database Schema
+-- Run this in Supabase SQL Editor
+
+CREATE TYPE user_role AS ENUM ('employee', 'dept_manager', 'ceo');
+
+CREATE TABLE departments (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  name TEXT NOT NULL, manager_id UUID, budget DECIMAL(12,2)
+);
+
+CREATE TABLE profiles (
+  id UUID REFERENCES auth.users PRIMARY KEY,
+  full_name TEXT NOT NULL, email TEXT UNIQUE,
+  avatar_url TEXT, role user_role DEFAULT 'employee',
+  is_admin BOOLEAN DEFAULT false,
+  department_id UUID REFERENCES departments(id),
+  manager_id UUID REFERENCES profiles(id),
+  hourly_rate DECIMAL(10,2), skills JSONB DEFAULT '[]',
+  is_active BOOLEAN DEFAULT true,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE projects (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  name TEXT NOT NULL, department_id UUID REFERENCES departments(id),
+  budget DECIMAL(12,2), deadline DATE, status TEXT DEFAULT 'active',
+  progress INTEGER DEFAULT 0
+);
+
+CREATE TABLE tasks (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  project_id UUID REFERENCES projects(id),
+  assignee_id UUID REFERENCES profiles(id),
+  title TEXT NOT NULL, estimated_hours DECIMAL(5,2),
+  actual_hours DECIMAL(5,2), status TEXT DEFAULT 'pending', due_date DATE
+);
+
+CREATE TABLE kpi_records (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  employee_id UUID REFERENCES profiles(id),
+  kpi_type TEXT, value DECIMAL(10,2), recorded_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE badges (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  employee_id UUID REFERENCES profiles(id),
+  badge_type TEXT, earned_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE development_plans (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  employee_id UUID REFERENCES profiles(id),
+  skill_target TEXT, deadline DATE,
+  progress INTEGER DEFAULT 0, status TEXT DEFAULT 'active'
+);
+
+CREATE TABLE company_settings (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  company_name TEXT NOT NULL DEFAULT 'شركتي',
+  company_name_en TEXT DEFAULT 'My Company',
+  primary_color TEXT DEFAULT '#1E3A5F',
+  secondary_color TEXT DEFAULT '#2E86AB',
+  accent_color TEXT DEFAULT '#28A745',
+  default_language TEXT DEFAULT 'ar', currency TEXT DEFAULT 'SAR',
+  enable_ai_assistant BOOLEAN DEFAULT true,
+  enable_gamification BOOLEAN DEFAULT true,
+  ai_model TEXT DEFAULT 'gemini-1.5-flash'
+);
+
+INSERT INTO company_settings (company_name) VALUES ('شركتي');
+
+-- Make first user admin:
+-- UPDATE profiles SET is_admin = true WHERE email = 'your@email.com';`;
+
+    function showSection(name) {
+      ['users', 'depts', 'settings', 'features', 'badges-cfg', 'db'].forEach(s => {
+        const el = document.getElementById('section-' + s);
+        if (el) el.style.display = s === name ? '' : 'none';
+      });
+      ['users', 'depts', 'settings', 'features', 'badges-cfg', 'db'].forEach(s => {
+        const el = document.getElementById('nav-' + s);
+        if (el) el.classList.toggle('active', s === name);
+      });
+      const titles = {
+        users: { ar: 'إدارة المستخدمين', en: 'User Management' },
+        depts: { ar: 'إدارة الأقسام', en: 'Department Management' },
+        settings: { ar: 'تخصيص الشركة', en: 'Company Customization' },
+        features: { ar: 'إدارة الميزات', en: 'Feature Management' },
+        'badges-cfg': { ar: 'تخصيص الشارات', en: 'Badge Configuration' },
+        db: { ar: 'إعداد قاعدة البيانات', en: 'Database Setup' }
+      };
+      const lang = window.currentLang || 'ar';
+      const tel = document.getElementById('section-title');
+      if (tel && titles[name]) tel.textContent = titles[name][lang];
+      if (name === 'users' || name === 'depts' || name === 'db') {
+        setTimeout(initAdminCharts, 50); // Re-render charts when changing tabs for correct sizes
+      }
+    }
+
+    function applyColor(type, value) {
+      document.getElementById('preview-' + type).style.background = value;
+      document.getElementById('val-' + type).textContent = value;
+      document.documentElement.style.setProperty('--' + type + '-color', value);
+    }
+
+    function saveSettings() {
+      const lang = window.currentLang || 'ar';
+      const settings = {
+        company_name: document.getElementById('co-name-ar').value,
+        company_name_en: document.getElementById('co-name-en').value,
+        primary_color: document.getElementById('color-primary').value,
+        secondary_color: document.getElementById('color-secondary').value,
+        accent_color: document.getElementById('color-accent').value,
+        default_language: document.getElementById('co-lang').value,
+        currency: document.getElementById('co-currency').value,
+        role_labels: {
+          employee: { ar: document.getElementById('role-employee-ar').value, en: document.getElementById('role-employee-en').value },
+          dept_manager: { ar: document.getElementById('role-manager-ar').value, en: document.getElementById('role-manager-en').value },
+          ceo: { ar: document.getElementById('role-ceo-ar').value, en: document.getElementById('role-ceo-en').value }
+        }
+      };
+      window.ADMIN.saveCompanySettings(settings);
+    }
+
+    function saveFeatures() {
+      const lang = window.currentLang || 'ar';
+      window.DASHBOARD.showToast(lang === 'ar' ? 'تم حفظ إعدادات الميزات ✓' : 'Feature settings saved ✓', 'success');
+    }
+
+    function searchUsers(query) {
+      const filtered = window.ADMIN.adminUsers.filter(u =>
+        u.full_name.toLowerCase().includes(query.toLowerCase()) ||
+        u.email.toLowerCase().includes(query.toLowerCase())
+      );
+      window.ADMIN.renderUsersTable(filtered);
+    }
+
+    function handleLogoUpload(input) {
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          window.DASHBOARD.showToast(window.currentLang === 'ar' ? 'تم رفع الشعار ✓' : 'Logo uploaded ✓', 'success');
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+
+    function renderBadgeConfig() {
+      const container = document.getElementById('badge-config-list');
+      if (!container) return;
+      const lang = window.currentLang || 'ar';
+      const settings = window.companySettings || window.DASHBOARD.DEFAULT_SETTINGS;
+      const badges = settings.badge_types || window.DASHBOARD.DEFAULT_SETTINGS.badge_types;
+      container.innerHTML = badges.map(b => `
+        <div class="badge-config-item">
+          <div class="badge-config-icon">${b.icon}</div>
+          <div class="badge-config-name">${lang === 'ar' ? b.name_ar : b.name_en}</div>
+          <button class="btn btn-outline btn-sm">✏️ ${lang === 'ar' ? 'تعديل' : 'Edit'}</button>
+        </div>
+      `).join('');
+    }
+
+    function copySQLSchema() {
+      navigator.clipboard.writeText(SQL_SCHEMA).then(() => {
+        window.DASHBOARD.showToast(window.currentLang === 'ar' ? 'تم نسخ SQL ✓' : 'SQL copied ✓', 'success');
+      }).catch(() => {
+        window.DASHBOARD.showToast(window.currentLang === 'ar' ? 'تعذر النسخ، انسخ يدوياً' : 'Copy failed, copy manually', 'warning');
+      });
+    }
+
+    async function init() {
+      const profile = await window.AUTH.checkPageAccess(null, true);
+      if (!profile) return;
+      await window.DASHBOARD.initializeApp();
+      window.DASHBOARD.renderSidebarUser(profile);
+      window.DASHBOARD.initSidebar();
+
+      // Populate user/dept stats from DEMO
+      const D = window.DEMO;
+      document.getElementById('au-total').textContent = D.users.length;
+      document.getElementById('au-active').textContent = D.users.filter(u => u.is_active).length;
+      document.getElementById('au-managers').textContent = D.users.filter(u => u.role==='dept_manager').length;
+      document.getElementById('au-admins').textContent = D.users.filter(u => u.is_admin).length;
+
+      // Load users — try ADMIN module first, fall back to DEMO
+      if (window.ADMIN && window.ADMIN.loadUsers) {
+        await window.ADMIN.loadUsers();
+        window.ADMIN.renderUsersTable(window.ADMIN.adminUsers);
+        window.ADMIN.renderDepartmentsTable(window.ADMIN.adminDepts);
+      } else {
+        // Fallback: render directly from DEMO
+        const tbody = document.getElementById('users-table-body');
+        const lang = (window.currentLang || 'ar');
+        if(tbody) tbody.innerHTML = D.users.map(u => `
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:0.75rem"><div class="user-avatar" style="width:36px;height:36px;font-size:0.9rem">${u.avatar}</div><div><div style="font-weight:600">${u.name}</div><div style="font-size:0.72rem;color:var(--text-muted)">${u.email}</div></div></div></td>
+            <td><span class="badge badge-info">${u.role==='dept_manager'?(lang==='ar'?'مدير قسم':'Manager'):u.role==='ceo'?'CEO':(lang==='ar'?'موظف':'Employee')}</span>${u.is_admin?'<span class="badge badge-danger" style="margin-inline-start:4px">Admin</span>':''}</td>
+            <td>${u.dept}</td>
+            <td><span class="badge ${u.is_active?'badge-success':'badge-muted'}">${u.is_active?(lang==='ar'?'نشط':'Active'):(lang==='ar'?'متوقف':'Inactive')}</span></td>
+            <td style="display:flex;gap:0.375rem"><button class="btn btn-outline btn-sm">✏️</button><button class="btn btn-outline btn-sm" style="color:var(--danger-color)">🗑️</button></td>
+          </tr>`).join('');
+        const dtbody = document.getElementById('depts-table-body');
+        if(dtbody) dtbody.innerHTML = D.departments.map(d => `
+          <tr>
+            <td><strong>${lang==='ar'?d.name:d.name_en}</strong><div style="font-size:0.72rem;color:var(--text-muted)">${d.score}% ${lang==='ar'?'أداء':'performance'} ${d.trend}</div></td>
+            <td>${d.manager}</td>
+            <td>${d.members}</td>
+            <td>${window.DASHBOARD.formatCurrency(d.budget)}</td>
+            <td style="display:flex;gap:0.375rem"><button class="btn btn-outline btn-sm">✏️</button><button class="btn btn-outline btn-sm" style="color:var(--danger-color)">🗑️</button></td>
+          </tr>`).join('');
+      }
+      
+      const badgeConfigList = document.getElementById('badge-config-list');
+      if (badgeConfigList) {
+        const bdgs = window.companySettings?.badge_types || window.DASHBOARD.DEFAULT_SETTINGS.badge_types || [];
+        badgeConfigList.innerHTML = bdgs.map(b => `<div style="padding:0.75rem;border:1px solid rgba(255,255,255,0.1);border-radius:4px;margin-bottom:0.5rem;display:flex;align-items:center;gap:1rem"><span style="font-size:1.5rem">${b.icon}</span><div style="flex:1"><div style="font-weight:bold">${b.name_ar}</div><div style="font-size:0.75rem;color:var(--text-muted)">${b.name_en}</div></div></div>`).join('');
+      }
+
+      const sqlEl = document.getElementById('sql-schema');
+      if (sqlEl) sqlEl.textContent = SQL_SCHEMA;
+      
+      setTimeout(initAdminCharts, 100);
+    }
+    
+    function initAdminCharts() {
+      const D = window.DEMO;
+      const lang = window.currentLang || 'ar';
+      
+      const roles = {
+        employee: D.users.filter(u=>u.role==='employee').length || 4,
+        dept_manager: D.users.filter(u=>u.role==='dept_manager').length || 2,
+        ceo: D.users.filter(u=>u.role==='ceo').length || 1,
+        admin: D.users.filter(u=>u.is_admin).length || 1
+      };
+      
+      if(document.getElementById('users-role-chart') && window.CHARTS) {
+          window.CHARTS.createDoughnutChart('users-role-chart', 
+            lang === 'ar' ? ['موظف', 'مدير قسم', 'المدير التنفيذي', 'مدير نظام'] : ['Employee', 'Manager', 'CEO', 'Admin'],
+            [roles.employee, roles.dept_manager, roles.ceo, roles.admin],
+            ['#2E86AB', '#e3b341', '#6f42c1', '#f85149']
+          );
+      }
+      
+      if(document.getElementById('depts-budget-chart') && window.CHARTS) {
+          window.CHARTS.createBarChart('depts-budget-chart',
+            D.departments.map(d => lang === 'ar' ? d.name : d.name_en),
+            [{
+              label: lang === 'ar' ? 'الميزانية (ر.س)' : 'Budget (SAR)',
+              data: D.departments.map(d => d.budget),
+              backgroundColor: 'rgba(46,134,171,0.7)'
+            }]
+          );
+      }
+      
+      if(document.getElementById('system-health-chart') && window.CHARTS) {
+          window.CHARTS.createLineChart('system-health-chart', 
+            ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00', '24:00'],
+            [
+              {label: lang==='ar'?'استهلاك المعالج %':'CPU Usage %', data: [15, 12, 45, 60, 50, 25, 10], borderColor: '#2E86AB'},
+              {label: lang==='ar'?'استهلاك الذاكرة %':'Memory Usage %', data: [30, 25, 55, 75, 65, 40, 30], borderColor: '#f85149'}
+            ]
+          );
+      }
+      
+      if(document.getElementById('customization-stats-chart') && window.CHARTS) {
+          window.CHARTS.createBarChart('customization-stats-chart',
+            lang === 'ar' ? ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو'] : ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+            [{
+              label: lang === 'ar' ? 'تعديلات التخصيص' : 'Customization Edits',
+              data: [12, 19, 8, 15, 22, 14],
+              backgroundColor: 'rgba(46,134,171,0.7)'
+            }]
+          );
+      }
+      
+      if(document.getElementById('feature-adoption-chart') && window.CHARTS) {
+          window.CHARTS.createRadarChart('feature-adoption-chart',
+            lang === 'ar' ? ['الذكاء الاصطناعي', 'نظام التحفيز', 'التقارير المالية', 'خطط التطوير IDP', 'الإشعارات الفورية'] : ['AI Assistant', 'Gamification', 'Financial Reports', 'IDP Plans', 'Notifications'],
+            [{
+              label: lang === 'ar' ? 'استخدام الموظفين %' : 'Employee Usage %',
+              data: [85, 92, 60, 78, 95],
+              borderColor: '#28A745',
+              backgroundColor: window.CHARTS.color ? window.CHARTS.color('#28A745', 0.15) : 'rgba(40,167,69,0.15)'
+            }]
+          );
+      }
+      
+      if(document.getElementById('badges-awarded-chart') && window.CHARTS) {
+          window.CHARTS.createLineChart('badges-awarded-chart',
+            lang === 'ar' ? ['أكتوبر', 'نوفمبر', 'ديسمبر', 'يناير', 'فبراير', 'مارس'] : ['Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'],
+            [{label: lang === 'ar' ? 'شارات ممنوحة' : 'Badges Awarded', data: [15, 20, 25, 30, 45, 55], borderColor: '#e3b341'}]
+          );
+      }
+
+      if(document.getElementById('db-storage-chart') && window.CHARTS) {
+          window.CHARTS.createLineChart('db-storage-chart', 
+            lang === 'ar' ? ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو'] : ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+            [{label: 'GB', data: [12.5, 14.2, 16.8, 20.1, 24.5, 29.0], borderColor: '#6f42c1', fill: true}]
+          );
+      }
+
+      if(document.getElementById('db-latency-chart') && window.CHARTS) {
+          window.CHARTS.createLineChart('db-latency-chart', 
+            ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00', '24:00'],
+            [{label: 'ms', data: [45, 42, 65, 80, 55, 48, 44], borderColor: '#2E86AB', tension: 0.1}]
+          );
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
